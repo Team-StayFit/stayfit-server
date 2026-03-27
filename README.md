@@ -1,4 +1,4 @@
-# stayFit-server
+# StayFit-server
 
 
 사용자 맞춤형 주거비 계산 서비스 StayFit의 백엔드 서버입니다.
