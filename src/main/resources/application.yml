@@ -22,3 +22,6 @@ spring:
     database-platform: org.hibernate.dialect.MySQL8Dialect
     # 영속성 컨텍스트를 뷰 렌더링 시점까지 유지할지 설정 (기본값 true인데 보통 켜둡니다)
     open-in-view: true
+
+openapi:
+  service-key: ${OPENAPI_SERVICE_KEY}

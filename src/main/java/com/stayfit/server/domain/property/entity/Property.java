@@ -78,4 +78,15 @@ public class Property extends BaseEntity {
             infrastructure.setProperty(this);
         }
     }
+
+    public void setAddressCode(AddressCode addressCode) {
+        if (this.addressCode != null) {
+            this.addressCode.getProperties().remove(this);
+        }
+
+        this.addressCode = addressCode;
+        if (addressCode != null) {
+            addressCode.getProperties().add(this);
+        }
+    }
 }
