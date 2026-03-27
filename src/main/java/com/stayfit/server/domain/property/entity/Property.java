@@ -1,0 +1,81 @@
+package com.stayfit.server.domain.property.entity;
+
+import com.stayfit.server.domain.property.enums.PropertyType;
+import com.stayfit.server.global.entity.BaseEntity;
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Builder
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor(access = AccessLevel.PRIVATE)
+public class Property extends BaseEntity {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "property_type")
+    private PropertyType propertyType;
+
+    @Column(name = "name")
+    private String name;
+
+    @Column(name = "code")
+    private String code;
+
+    @Column(name = "latitude")
+    private Double latitude;
+
+    @Column(name = "longitude")
+    private Double longitude;
+
+    // 상도동 1157-10번지에서 1157
+    @Column(name = "bdg_mno")
+    private String bdgMno;
+
+    // 상도동 1157-10번지에서 10
+    @Column(name = "bdg_sno")
+    private String bdgSno;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "address_code_id")
+    private AddressCode addressCode;
+
+    @OneToOne(mappedBy = "property", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    private PropertyDetail propertyDetail;
+
+    @Builder.Default
+    @OneToMany(mappedBy = "property", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<PropertyPriceSummary> propertyPriceSummary = new ArrayList<>();
+
+    @Builder.Default
+    @OneToMany(mappedBy = "property", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<PropertyInfrastructure> propertyInfrastructures = new ArrayList<>();
+
+    public void setPropertyDetail(PropertyDetail propertyDetail) {
+        this.propertyDetail = propertyDetail;
+        if (propertyDetail.getProperty() != this) {
+            propertyDetail.setProperty(this);
+        }
+    }
+
+    public void addPropertyPriceSummary(PropertyPriceSummary summary) {
+        this.propertyPriceSummary.add(summary);
+        if (summary.getProperty() != this) {
+            summary.setProperty(this);
+        }
+    }
+
+    public void addPropertyInfrastructure(PropertyInfrastructure infrastructure) {
+        this.propertyInfrastructures.add(infrastructure);
+        if (infrastructure.getProperty() != this) {
+            infrastructure.setProperty(this);
+        }
+    }
+}
