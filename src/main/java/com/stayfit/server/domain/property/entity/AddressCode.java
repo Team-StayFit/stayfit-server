@@ -36,5 +36,5 @@ public class AddressCode extends BaseEntity {
 
     @OneToMany(mappedBy = "addressCode", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
-    private List<Regulation_Policy> regulationPolicies = new ArrayList<>();
+    private List<RegulationPolicy> regulationPolicies = new ArrayList<>();
 }

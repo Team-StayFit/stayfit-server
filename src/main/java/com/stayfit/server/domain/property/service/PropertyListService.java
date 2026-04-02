@@ -25,14 +25,14 @@ public class PropertyListService {
     private final AptListClient aptListClient;
     private final PropertyRepository propertyRepository;
 
-    public void collectAllProperties() {
+    public void syncAllPropertyLists() {
         List<AddressCode> allAddressCodes = addressCodeRepository.findAll();
 
         log.info("총 {}개의 법정동에 대해 수집을 시작합니다.", allAddressCodes.size());
 
         for (AddressCode address : allAddressCodes) {
             try {
-                collectAptList(address.getId());
+                syncPropertyListByBjd(address.getId());
 
                 Thread.sleep(100);
             } catch (Exception e) {
@@ -45,7 +45,7 @@ public class PropertyListService {
     }
 
     @Transactional
-    public void collectAptList(String bjdCode) {
+    public void syncPropertyListByBjd(String bjdCode) {
         AddressCode addressCode = addressCodeRepository.findById(bjdCode)
                 .orElseThrow(() -> new GeneralException(GeneralErrorCode.NOT_FOUND));
 
