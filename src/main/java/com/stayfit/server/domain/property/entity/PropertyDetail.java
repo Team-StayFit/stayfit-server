@@ -28,11 +28,20 @@ public class PropertyDetail extends BaseEntity {
     @Column(name = "parking_under")
     private Integer parkingUnder;
 
+    @Column(name = "area_60_count")
+    private Integer area60Count;
+
+    @Column(name = "area_85_count")
+    private Integer area85Count;
+
+    @Column(name = "area_135_count")
+    private Integer area135Count;
+
+    @Column(name = "area_over_135_count")
+    private Integer areaOver135Count;
+
     @Column(name = "build_date")
     private LocalDate buildDate;
-
-    @Column(name = "exclusive_area")
-    private Double exclusiveArea;
 
     @Setter
     @OneToOne(fetch = FetchType.LAZY)
