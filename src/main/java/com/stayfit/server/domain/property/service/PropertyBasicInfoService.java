@@ -24,7 +24,8 @@ public class PropertyBasicInfoService {
     private final AptBasicClient aptBasicClient;
     private final PropertyRepository propertyRepository;
 
-    public void syncAllPropertyDetails() {
+    @Transactional
+    public void syncAllPropertyBasicInfo() {
         List<Property> allProperties = propertyRepository.findAll();
 
         log.info("총 {}개의 아파트에 대해 수집을 시작합니다.", allProperties.size());
@@ -32,7 +33,7 @@ public class PropertyBasicInfoService {
         for (Property property : allProperties) {
             try {
                 String code = property.getCode();
-                syncPropertyDetail(code);
+                syncPropertyBasicInfo(code);
 
                 Thread.sleep(50);
             } catch (Exception e) {
@@ -44,7 +45,7 @@ public class PropertyBasicInfoService {
     }
 
     @Transactional
-    public void syncPropertyDetail(String kaptCode) {
+    public void syncPropertyBasicInfo(String kaptCode) {
         Property property = propertyRepository.findByCode(kaptCode)
                 .orElseThrow(() -> new GeneralException(GeneralErrorCode.NOT_FOUND));
 
@@ -74,7 +75,6 @@ public class PropertyBasicInfoService {
 
         property.setPropertyDetail(detail);
 
-        propertyRepository.save(property);
         log.info("아파트 [{}] 기본 정보 및 평형 데이터 적재 완료", property.getName());
     }
 

@@ -1,6 +1,7 @@
 package com.stayfit.server.domain.property.entity;
 
 import com.stayfit.server.global.entity.BaseEntity;
+import com.stayfit.server.infrastructure.openapi.dto.apt_detail.AptDetailResponse;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -48,4 +49,11 @@ public class PropertyDetail extends BaseEntity {
     @MapsId
     @JoinColumn(name = "property_id")
     private Property property;
+
+    public void updateExtraDetails(AptDetailResponse.AptDetailItem item) {
+        if (item == null) return;
+
+        this.parkingAbove = item.getKaptdPcnt() != null ? item.getKaptdPcnt() : 0;
+        this.parkingUnder = item.getKaptdPcntu() != null ? item.getKaptdPcntu() : 0;
+    }
 }
