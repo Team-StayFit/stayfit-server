@@ -1,6 +1,7 @@
 package com.stayfit.server.domain.property.controller;
 
 import com.stayfit.server.domain.property.service.PropertyBasicInfoService;
+import com.stayfit.server.domain.property.service.PropertyDetailInfoService;
 import com.stayfit.server.domain.property.service.PropertyListService;
 import com.stayfit.server.global.apiPayload.ApiResponse;
 import com.stayfit.server.global.apiPayload.code.GeneralSuccessCode;
@@ -16,6 +17,7 @@ public class PropertyController {
 
     private final PropertyListService propertyListService;
     private final PropertyBasicInfoService propertyBasicInfoService;
+    private final PropertyDetailInfoService propertyDetailInfoService;
 
     /**
      * 특정 아파트 목록 수집 (테스트용)
@@ -45,21 +47,40 @@ public class PropertyController {
      * 특정 아파트 기본 정보 수집 (테스트용)
      */
 
-    @PostMapping("/{kaptCode}/details")
-    public ApiResponse<String> syncPropertyDetail(@PathVariable String kaptCode) {
-        propertyBasicInfoService.syncPropertyDetail(kaptCode);
+    @PostMapping("/{kaptCode}/basic")
+    public ApiResponse<String> syncPropertyBasic(@PathVariable String kaptCode) {
+        propertyBasicInfoService.syncPropertyBasicInfo(kaptCode);
         return ApiResponse.onSuccess(GeneralSuccessCode.OK, kaptCode + " 아파트 기본 정보 수집 완료");
     }
 
     /**
      * 아파트 전체 기본 정보 수집 (배치 작업용)
      */
-    @PostMapping("/details/sync")
-    public ApiResponse<String> syncAllPropertyDetails() {
-        log.info("서울시 전체 아파트 상세 정보 배치 동기화 시작");
-        propertyBasicInfoService.syncAllPropertyDetails();
+    @PostMapping("/basic/sync")
+    public ApiResponse<String> syncAllPropertyBasic() {
+        log.info("서울시 전체 아파트 기본 정보 배치 동기화 시작");
+        propertyBasicInfoService.syncAllPropertyBasicInfo();
         return ApiResponse.onSuccess(GeneralSuccessCode.OK, "전체 아파트 상세 정보 동기화 완료");
     }
 
+    /**
+     * 특정 아파트 상세 정보 수집 (테스트용)
+     */
 
+    @PostMapping("/{kaptCode}/details")
+    public ApiResponse<String> syncPropertyDetail(@PathVariable String kaptCode) {
+        propertyDetailInfoService.syncPropertyDetailInfo(kaptCode);
+        return ApiResponse.onSuccess(GeneralSuccessCode.OK, kaptCode + " 아파트 상세 정보 수집 완료");
+    }
+
+    /**
+     * 아파트 전체 상세 정보 수집 (테스트용)
+     */
+
+    @PostMapping("/details/sync")
+    public ApiResponse<String> syncAllPropertyDetails() {
+        log.info("서울시 전체 아파트 상세 정보 배치 동기화 시작");
+        propertyDetailInfoService.syncAllPropertyDetailInfo();
+        return ApiResponse.onSuccess(GeneralSuccessCode.OK, "전체 아파트 상세 정보 동기화 완료");
+    }
 }
