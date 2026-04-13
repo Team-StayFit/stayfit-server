@@ -1,5 +1,6 @@
 package com.stayfit.server.domain.simulation.entity;
 
+import com.stayfit.server.domain.loan.entity.LoanOption;
 import com.stayfit.server.domain.loan.entity.LoanProduct;
 import com.stayfit.server.domain.simulation.enums.SimulationType;
 import com.stayfit.server.domain.user.entity.User;
@@ -44,5 +45,6 @@ public class LoanSimulation extends BaseEntity {
     private User user;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "loan_product_id")
-    private LoanProduct loanProduct;}
+    @JoinColumn(name = "option_id")
+    private LoanOption loanOption;
+}
