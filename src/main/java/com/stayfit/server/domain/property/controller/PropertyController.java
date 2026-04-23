@@ -1,8 +1,6 @@
 package com.stayfit.server.domain.property.controller;
 
-import com.stayfit.server.domain.property.service.PropertyBasicInfoService;
-import com.stayfit.server.domain.property.service.PropertyDetailInfoService;
-import com.stayfit.server.domain.property.service.PropertyListService;
+import com.stayfit.server.domain.property.service.*;
 import com.stayfit.server.global.apiPayload.ApiResponse;
 import com.stayfit.server.global.apiPayload.code.GeneralSuccessCode;
 import lombok.RequiredArgsConstructor;
@@ -18,6 +16,8 @@ public class PropertyController {
     private final PropertyListService propertyListService;
     private final PropertyBasicInfoService propertyBasicInfoService;
     private final PropertyDetailInfoService propertyDetailInfoService;
+    private final PropertyLocationService propertyLocationService;
+    private final PropertyInfraService propertyInfraService;
 
     /**
      * 특정 아파트 목록 수집 (테스트용)
@@ -82,5 +82,46 @@ public class PropertyController {
         log.info("서울시 전체 아파트 상세 정보 배치 동기화 시작");
         propertyDetailInfoService.syncAllPropertyDetailInfo();
         return ApiResponse.onSuccess(GeneralSuccessCode.OK, "전체 아파트 상세 정보 동기화 완료");
+    }
+
+    /**
+     * 아파트 좌표 정보 수집
+     */
+    @PostMapping("/locations/sync")
+    public ApiResponse<String> syncAllLocations() {
+        log.info("아파트 전체 좌표 동기화 시작");
+        propertyLocationService.syncAllPropertyLocations();
+        return ApiResponse.onSuccess(GeneralSuccessCode.OK, "전체 아파트 좌표 동기화가 성공적으로 완료되었습니다.");
+    }
+
+    /**
+     * 아파트 좌표 정보 수집 (테스트용)
+     */
+    @PostMapping("/{kaptCode}/location")
+    public ApiResponse<String> syncLocationByCode(@PathVariable String kaptCode) {
+        log.info("특정 아파트 좌표 동기화 시작 -> kaptCode: {}", kaptCode);
+        propertyLocationService.syncPropertyLocations(kaptCode);
+        return ApiResponse.onSuccess(GeneralSuccessCode.OK, "아파트 좌표 업데이트 성공");
+    }
+
+    /**
+     * 모든 아파트 인프라 정보 수집
+     */
+    @PostMapping("/infra/sync")
+    public ApiResponse<String> syncAllPropertyInfra() {
+        log.info("전체 아파트 인프라 일괄 동기화 요청");
+        propertyInfraService.syncAllPropertyInfra();
+
+        return ApiResponse.onSuccess(GeneralSuccessCode.OK, "전체 아파트 인프라 일괄 동기화 완료");
+    }
+
+    /**
+     * 특정 아파트 인프라 정보 수집
+     */
+    @PostMapping("/{kaptCode}/infra")
+    public ApiResponse<String> syncPropertyInfra(@PathVariable String kaptCode) {
+        log.info("아파트 인프라 단건 동기화 요청 -> kaptCode: {}", kaptCode);
+        propertyInfraService.syncPropertyInfra(kaptCode);
+        return ApiResponse.onSuccess(GeneralSuccessCode.OK, "아파트 인프라 일괄 동기화 완료");
     }
 }

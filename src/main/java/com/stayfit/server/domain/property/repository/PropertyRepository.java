@@ -12,4 +12,8 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
     boolean existsByCode(String Code);
 
     Optional<Property> findByCode(String code);
+
+    List<Property> findAllByRoadAddressIsNotNullAndLatitudeIsNull();
+
+    List<Property> findAllByLatitudeIsNotNullAndLongitudeIsNotNull();
 }

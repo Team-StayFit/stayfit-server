@@ -29,9 +29,11 @@ public class Property extends BaseEntity {
     @Column(name = "code")
     private String code;
 
+    // 위도(가로선) y축
     @Column(name = "latitude")
     private Double latitude;
 
+    // 경도(세로선) x축
     @Column(name = "longitude")
     private Double longitude;
 
@@ -42,6 +44,9 @@ public class Property extends BaseEntity {
     // 상도동 1157-10번지에서 10
     @Column(name = "bdg_sno")
     private String bdgSno;
+
+    @Column(name = "road_address")
+    private String roadAddress;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "address_code_id")
@@ -57,6 +62,17 @@ public class Property extends BaseEntity {
     @Builder.Default
     @OneToMany(mappedBy = "property", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     private List<PropertyInfrastructure> propertyInfrastructures = new ArrayList<>();
+
+    public void updateRoadAddress(String roadAddress) {
+        if (roadAddress != null && !roadAddress.isEmpty()){
+            this.roadAddress = roadAddress;
+        }
+    }
+
+    public void updateLocation(Double latitude, Double longitude) {
+        this.latitude = latitude;
+        this.longitude = longitude;
+    }
 
     public void setPropertyDetail(PropertyDetail propertyDetail) {
         this.propertyDetail = propertyDetail;
