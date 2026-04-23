@@ -1,6 +1,7 @@
 package com.stayfit.server.domain.property.entity;
 
 
+import com.stayfit.server.domain.property.enums.InfraCategory;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -21,12 +22,11 @@ public class PropertyInfrastructure {
     @Column(name = "distance")
     private Integer distance;
 
+    @Enumerated(EnumType.STRING)
+    private InfraCategory category;
+
     @Setter
     @ManyToOne
     @JoinColumn(name = "property_id")
     private Property property;
-
-    @ManyToOne
-    @JoinColumn(name = "infrastructure_id")
-    private InfrastructureCategory infrastructureCategory;
 }

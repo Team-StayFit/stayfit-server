@@ -35,7 +35,7 @@ public class PropertyBasicInfoService {
                 String code = property.getCode();
                 syncPropertyBasicInfo(code);
 
-                Thread.sleep(50);
+                Thread.sleep(10);
             } catch (Exception e) {
                 log.error("[{}], [{}] 아파트에서 수집 중 에러 발생: {}", property.getName(), property.getCode(), e.getMessage());
             }
@@ -49,11 +49,6 @@ public class PropertyBasicInfoService {
         Property property = propertyRepository.findByCode(kaptCode)
                 .orElseThrow(() -> new GeneralException(GeneralErrorCode.NOT_FOUND));
 
-        if (property.getPropertyDetail() != null) {
-            log.info("아파트 [{}]는 이미 상세 정보가 존재하여 수집을 건너뜁니다.", property.getName());
-            return;
-        }
-
         AptBasicResponse response = aptBasicClient.fetchAptBasicInfo(kaptCode);
 
         if (response == null || response.getResponse().getBody() == null || response.getResponse().getBody().getItem() == null) {
@@ -63,19 +58,29 @@ public class PropertyBasicInfoService {
 
         AptBasicResponse.AptBasicItem item = response.getResponse().getBody().getItem();
 
-        PropertyDetail detail = PropertyDetail.builder()
-                .totalHouseHolds(item.getKaptdaCnt())
-                .constructor(item.getKaptBcompany())
-                .buildDate(parseLocalDate(item.getKaptUsedate()))
-                .area60Count(item.getKaptMparea60())
-                .area85Count(item.getKaptMparea85())
-                .area135Count(item.getKaptMparea135())
-                .areaOver135Count(item.getKaptMparea136())
-                .build();
+        // 도로명 주소 수집
+        if (item.getDoroJuso() != null && !item.getDoroJuso().isEmpty()) {
+            property.updateRoadAddress(item.getDoroJuso());
+        }
 
-        property.setPropertyDetail(detail);
+        if (property.getPropertyDetail() == null) {
+            PropertyDetail detail = PropertyDetail.builder()
+                    .totalHouseHolds(item.getKaptdaCnt())
+                    .constructor(item.getKaptBcompany())
+                    .buildDate(parseLocalDate(item.getKaptUsedate()))
+                    .area60Count(item.getKaptMparea60())
+                    .area85Count(item.getKaptMparea85())
+                    .area135Count(item.getKaptMparea135())
+                    .areaOver135Count(item.getKaptMparea136())
+                    .build();
 
-        log.info("아파트 [{}] 기본 정보 및 평형 데이터 적재 완료", property.getName());
+            property.setPropertyDetail(detail);
+
+            log.info("아파트 [{}] 기본 정보 및 평형 데이터 적재 완료", property.getName());
+        } else {
+            log.info("아파트 [{}]는 이미 상세 정보가 존재하여 주소만 업데이트했습니다.", property.getName());
+        }
+
     }
 
     private LocalDate parseLocalDate(String dateStr) {
