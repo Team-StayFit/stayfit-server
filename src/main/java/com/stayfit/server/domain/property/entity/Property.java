@@ -63,6 +63,10 @@ public class Property extends BaseEntity {
     @OneToMany(mappedBy = "property", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     private List<PropertyInfrastructure> propertyInfrastructures = new ArrayList<>();
 
+    @Builder.Default
+    @OneToMany(mappedBy = "property", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<PropertyTransaction> propertyTransactions = new ArrayList<>();
+
     public void updateRoadAddress(String roadAddress) {
         if (roadAddress != null && !roadAddress.isEmpty()){
             this.roadAddress = roadAddress;
@@ -85,6 +89,13 @@ public class Property extends BaseEntity {
         this.propertyPriceSummary.add(summary);
         if (summary.getProperty() != this) {
             summary.setProperty(this);
+        }
+    }
+
+    public void addPropertyTransaction(PropertyTransaction propertyTransaction) {
+        this.propertyTransactions.add(propertyTransaction);
+        if (propertyTransaction.getProperty() != this) {
+            propertyTransaction.setProperty(this);
         }
     }
 

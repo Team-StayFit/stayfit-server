@@ -21,10 +21,9 @@ public class AptBasicClient {
     private String serviceKey;
 
     public AptBasicResponse fetchAptBasicInfo(String kaptCode) {
-        String url = UriComponentsBuilder.fromUriString("http://apis.data.go.kr/1613000/AptBasisInfoServiceV4/getAphusBassInfoV4")
+        String url = UriComponentsBuilder.fromUriString("https://apis.data.go.kr/1613000/AptBasisInfoServiceV4/getAphusBassInfoV4")
                 .queryParam("serviceKey", serviceKey)
                 .queryParam("kaptCode", kaptCode)
-                .encode()
                 .build(true)
                 .toUriString();
 
