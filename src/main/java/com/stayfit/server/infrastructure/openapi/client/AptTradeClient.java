@@ -31,6 +31,7 @@ public class AptTradeClient {
                 .queryParam("_type", "json")
                 .build();
 
+        // UriComponentsBuilder의 자동 인코딩 방지
         String url = builder.toUriString() + "&serviceKey=" + serviceKey;
 
         try {

@@ -2,7 +2,7 @@ package com.stayfit.server.batch.job;
 
 import com.stayfit.server.batch.partitioner.AddressCodePartitioner;
 import com.stayfit.server.batch.processor.AptTradeItemProcessor;
-import com.stayfit.server.batch.reader.AptTradeApiItemReader;
+import com.stayfit.server.batch.reader.AptTradeItemReader;
 import com.stayfit.server.batch.writer.AptTradeItemWriter;
 import com.stayfit.server.domain.property.entity.PropertyTransaction;
 import com.stayfit.server.infrastructure.openapi.dto.apt_trade.AptTradeResponse;
@@ -66,7 +66,7 @@ public class AptTradeBatchConfig {
     // 2. 실제 데이터를 긁어오는 작업 스텝
     @Bean
     public Step importAptTradeStep(
-            AptTradeApiItemReader reader,   // @StepScope 빈이 주입됨
+            AptTradeItemReader reader,   // @StepScope 빈이 주입됨
             AptTradeItemProcessor processor,
             AptTradeItemWriter writer
     ) {

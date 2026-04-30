@@ -16,7 +16,7 @@ import java.util.List;
 @Component
 @StepScope
 @RequiredArgsConstructor
-public class AptTradeApiItemReader implements ItemReader<AptTradeResponse.Item> {
+public class AptTradeItemReader implements ItemReader<AptTradeResponse.Item> {
 
     private final AptTradeClient aptTradeClient;
 
