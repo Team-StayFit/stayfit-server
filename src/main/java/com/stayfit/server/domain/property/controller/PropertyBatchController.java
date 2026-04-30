@@ -20,6 +20,7 @@ public class PropertyBatchController {
 
     private final JobLauncher asyncJobLauncher;
     private final Job importAptTradeJob;
+    private final Job importAptRentJob;
 
     @PostMapping("/trade")
     public ApiResponse<String> runTradeBatch(
@@ -35,6 +36,24 @@ public class PropertyBatchController {
             return ApiResponse.onSuccess(GeneralSuccessCode.OK, "전국 실거래 데이터 수집 배치 작업이 시작되었습니다. (대상날짜: " + dealYMD + ")");
         } catch (Exception e) {
             return ApiResponse.onFailure(GeneralErrorCode.INTERNAL_SERVER_ERROR, "배치 작업 실패");
+        }
+    }
+
+    // --- 전월세 데이터 수집 API 추가 ---
+    @PostMapping("/rent")
+    public ApiResponse<String> runRentBatch(
+            @RequestParam String dealYMD
+    ) {
+        try {
+            JobParameters jobParameters = new JobParametersBuilder()
+                    .addString("dealYMD", dealYMD) // "202603"
+                    .addLong("time", System.currentTimeMillis())
+                    .toJobParameters();
+
+            asyncJobLauncher.run(importAptRentJob, jobParameters);
+            return ApiResponse.onSuccess(GeneralSuccessCode.OK, "아파트 전월세 실거래 데이터 수집 배치 시작: " + dealYMD);
+        } catch (Exception e) {
+            return ApiResponse.onFailure(GeneralErrorCode.INTERNAL_SERVER_ERROR, "전월세 배치 작업 실패");
         }
     }
 }
