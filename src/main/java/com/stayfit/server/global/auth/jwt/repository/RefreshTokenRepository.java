@@ -9,4 +9,6 @@ public interface RefreshTokenRepository extends JpaRepository<RefreshToken, Long
     Boolean existsByToken(String refreshToken);
 
     void deleteByToken(String token);
+
+    void deleteByExpirationBefore(String now);
 }

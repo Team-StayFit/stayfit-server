@@ -71,6 +71,11 @@ public class JwtUtil {
                 .compact();
     }
 
+    public Long getExpiration(String token) {
+        // parseClaims를 통해 만료 시간을 Date 객체로 가져온 뒤 ms 단위로 변환
+        return parseClaims(token).getExpiration().getTime();
+    }
+
     // 공통 파싱 로직 분리
     private Claims parseClaims(String token) {
         return Jwts.parser()
@@ -79,4 +84,5 @@ public class JwtUtil {
                 .parseSignedClaims(token)
                 .getPayload();
     }
+
 }

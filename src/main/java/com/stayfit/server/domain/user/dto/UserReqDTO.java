@@ -14,13 +14,14 @@ public class UserReqDTO {
         // 2. 회원가입용
         public record Join(
                 @NotBlank @Size(min = 4) String username,
+                @NotBlank @Size(min = 4) String nickname,
                 @NotBlank @Size(min = 4) String password,
                 @Email @NotBlank String email
         ) {}
 
         // 3. 회원 정보 수정용
         public record Update(
-                @NotBlank @Size(min = 4) String username,
+                @NotBlank @Size(min = 4) String nickname,
                 @Email @NotBlank String email
         ) {}
 }

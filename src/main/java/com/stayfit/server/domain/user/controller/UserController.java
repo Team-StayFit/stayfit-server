@@ -1,6 +1,7 @@
 package com.stayfit.server.domain.user.controller;
 
 import com.stayfit.server.domain.user.dto.UserReqDTO;
+import com.stayfit.server.domain.user.dto.UserResponseDTO;
 import com.stayfit.server.domain.user.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -43,7 +44,7 @@ public class UserController {
     }
 
     /**
-     * 3. 회원 정보 수정
+     * 3. 회원 정보 수정(자체 로그인)
      * PATCH /api/v1/users/{userId}
      */
     @PatchMapping("/{userId}")
@@ -53,5 +54,24 @@ public class UserController {
     ) {
         Long id = userService.updateUser(userId, dto);
         return ResponseEntity.ok(Collections.singletonMap("userEntityId", id));
+    }
+
+    /**
+     * 4. 내 정보 조회
+     * GET /api/v1/users/me
+     */
+    @GetMapping("/me")
+    public ResponseEntity<UserResponseDTO.Detail> getMyInfo() {
+        return ResponseEntity.ok(userService.readUser());
+    }
+
+    /**
+     * 5. 회원 탈퇴
+     * DELETE /api/v1/users/me
+     */
+    @DeleteMapping("/me")
+    public ResponseEntity<UserResponseDTO.DeleteResult> deleteMe() {
+        // 경로 변수나 DTO 없이 토큰 정보를 통해 본인을 안전하게 삭제
+        return ResponseEntity.ok(userService.deleteUser());
     }
 }

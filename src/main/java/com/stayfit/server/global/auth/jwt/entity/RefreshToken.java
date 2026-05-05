@@ -3,9 +3,6 @@ package com.stayfit.server.global.auth.jwt.entity;
 import com.stayfit.server.global.entity.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
-import org.springframework.data.annotation.CreatedDate;
-
-import java.time.LocalDateTime;
 
 @Entity
 @Getter

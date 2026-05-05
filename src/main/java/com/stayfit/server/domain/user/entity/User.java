@@ -31,6 +31,9 @@ public class User extends BaseEntity {
     @Column(name = "username", nullable = false, unique = true)
     private String username;
 
+    @Column(name = "nickname")
+    private String nickname;
+
     @Column(name = "social_id")
     private String socialId;
 
@@ -65,7 +68,12 @@ public class User extends BaseEntity {
     }
 
     public void updateUser(String name, String email) {
-        this.username = name;
+        this.nickname = name;
         this.email = email;
+    }
+
+    public User updateNickname(String nickname) {
+        this.nickname = nickname;
+        return this;
     }
 }
