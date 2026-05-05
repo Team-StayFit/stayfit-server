@@ -24,6 +24,9 @@ public enum GeneralErrorCode implements BaseErrorCode {
     INTERNAL_SERVER_ERROR(HttpStatus.INTERNAL_SERVER_ERROR,
             "COMMON500_1",
             "예기치 않은 서버 에러가 발생했습니다."),
+    USER_ALREADY_EXISTS(HttpStatus.BAD_REQUEST,
+            "USER400_1",
+            "이미 존재하는 사용자입니다."),
     ;
 
     private final HttpStatus status;

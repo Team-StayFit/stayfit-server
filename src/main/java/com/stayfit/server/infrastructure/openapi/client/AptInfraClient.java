@@ -14,7 +14,7 @@ import org.springframework.web.util.UriComponentsBuilder;
 @RequiredArgsConstructor
 public class AptInfraClient {
 
-    @Value("${KAKAO_API_KEY}")
+    @Value("${KAKAO_CLIENT_ID}")
     private String kakaoApiKey;
 
     private final RestTemplate restTemplate;

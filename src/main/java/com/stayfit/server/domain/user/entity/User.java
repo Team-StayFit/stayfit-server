@@ -1,6 +1,7 @@
 package com.stayfit.server.domain.user.entity;
 
 import com.stayfit.server.domain.simulation.entity.LoanSimulation;
+import com.stayfit.server.domain.user.enums.Role;
 import com.stayfit.server.domain.user.enums.SocialType;
 import com.stayfit.server.global.entity.BaseEntity;
 import jakarta.persistence.*;
@@ -24,11 +25,21 @@ public class User extends BaseEntity {
     private String email;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "social_type")
+    @Column(name = "social_type", length = 20)
     private SocialType socialType;
 
-    @Column(name = "name")
-    private String name;
+    @Column(name = "username", nullable = false, unique = true)
+    private String username;
+
+    @Column(name = "social_id")
+    private String socialId;
+
+    @Column(name = "role")
+    @Enumerated(EnumType.STRING)
+    private Role role;
+
+    @Column(name = "password")
+    private String password;
 
     // 연관관계 설정
     @OneToOne(mappedBy = "user", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
@@ -51,5 +62,10 @@ public class User extends BaseEntity {
         if (loanSimulation.getUser() != this) {
             loanSimulation.setUser(this);
         }
+    }
+
+    public void updateUser(String name, String email) {
+        this.username = name;
+        this.email = email;
     }
 }

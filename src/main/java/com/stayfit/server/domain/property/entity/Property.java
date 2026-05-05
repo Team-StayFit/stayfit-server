@@ -23,7 +23,7 @@ public class Property extends BaseEntity {
     @Column(name = "property_type")
     private PropertyType propertyType;
 
-    @Column(name = "name")
+    @Column(name = "username")
     private String name;
 
     @Column(name = "code")
