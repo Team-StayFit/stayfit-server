@@ -1,6 +1,6 @@
 package com.stayfit.server.global.auth.filter;
 
-import com.stayfit.server.global.auth.jwt.JwtUtil;
+import com.stayfit.server.global.auth.util.JwtUtil;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

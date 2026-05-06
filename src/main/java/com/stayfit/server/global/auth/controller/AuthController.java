@@ -1,8 +1,8 @@
-package com.stayfit.server.global.auth.jwt.controller;
+package com.stayfit.server.global.auth.controller;
 
 import com.stayfit.server.global.auth.dto.JWTResponseDTO;
 import com.stayfit.server.global.auth.dto.RefreshRequestDTO;
-import com.stayfit.server.global.auth.jwt.service.JwtService;
+import com.stayfit.server.global.auth.service.JwtService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/v1/jwt")
 @RequiredArgsConstructor
-public class JwtController {
+public class AuthController {
 
     private final JwtService jwtService;
 

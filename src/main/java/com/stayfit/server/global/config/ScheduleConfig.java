@@ -1,6 +1,6 @@
 package com.stayfit.server.global.config;
 
-import com.stayfit.server.global.auth.jwt.repository.RefreshTokenRepository;
+import com.stayfit.server.global.auth.respository.RefreshTokenRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

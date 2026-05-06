@@ -1,4 +1,4 @@
-package com.stayfit.server.global.auth.dto;
+package com.stayfit.server.global.auth.principal;
 
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.oauth2.core.user.OAuth2User;

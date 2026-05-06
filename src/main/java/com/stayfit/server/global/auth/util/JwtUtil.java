@@ -1,4 +1,4 @@
-package com.stayfit.server.global.auth.jwt;
+package com.stayfit.server.global.auth.util;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;

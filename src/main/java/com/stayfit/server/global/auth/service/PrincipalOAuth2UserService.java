@@ -4,7 +4,7 @@ import com.stayfit.server.domain.user.entity.User;
 import com.stayfit.server.domain.user.enums.Role;
 import com.stayfit.server.domain.user.enums.SocialType;
 import com.stayfit.server.domain.user.repository.UserRepository;
-import com.stayfit.server.global.auth.dto.CustomOAuth2User;
+import com.stayfit.server.global.auth.principal.CustomOAuth2User;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.client.userinfo.DefaultOAuth2UserService;

@@ -1,12 +1,12 @@
-package com.stayfit.server.global.auth.jwt.service;
+package com.stayfit.server.global.auth.service;
 
 import com.stayfit.server.global.apiPayload.code.GeneralErrorCode;
 import com.stayfit.server.global.apiPayload.exception.GeneralException;
 import com.stayfit.server.global.auth.dto.JWTResponseDTO;
 import com.stayfit.server.global.auth.dto.RefreshRequestDTO;
-import com.stayfit.server.global.auth.jwt.JwtUtil;
-import com.stayfit.server.global.auth.jwt.entity.RefreshToken;
-import com.stayfit.server.global.auth.jwt.repository.RefreshTokenRepository;
+import com.stayfit.server.global.auth.util.JwtUtil;
+import com.stayfit.server.global.auth.entity.RefreshToken;
+import com.stayfit.server.global.auth.respository.RefreshTokenRepository;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -16,7 +16,6 @@ import org.springframework.http.ResponseCookie;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
 import java.util.Arrays;
 
 @Service
@@ -29,8 +28,6 @@ public class JwtService {
     // JWT Refresh 토큰 발급 후 저장
     @Transactional
     public void addRefresh(String username, String refreshToken) {
-
-        System.out.println(">>> JwtService.addRefresh 호출됨!");
 
         // 기존 토큰 삭제
         refreshTokenRepository.deleteByUsername(username);

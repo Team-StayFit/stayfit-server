@@ -8,7 +8,7 @@ import com.stayfit.server.domain.user.enums.SocialType;
 import com.stayfit.server.domain.user.repository.UserRepository;
 import com.stayfit.server.global.apiPayload.code.GeneralErrorCode;
 import com.stayfit.server.global.apiPayload.exception.GeneralException;
-import com.stayfit.server.global.auth.jwt.service.JwtService;
+import com.stayfit.server.global.auth.service.JwtService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -73,7 +73,7 @@ public class UserService {
         String username = SecurityContextHolder.getContext().getAuthentication().getName();
 
         User user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new NoSuchElementException("존재하지 않는 사용자입니다."));
+                .orElseThrow(() -> new GeneralException(GeneralErrorCode.NOT_FOUND));
 
         return UserResponseDTO.Detail.builder()
                 .username(user.getUsername())
@@ -91,7 +91,7 @@ public class UserService {
 
         // 유저 존재 여부 확인 후 삭제
         if (!userRepository.existsByUsername(username)) {
-            throw new NoSuchElementException("삭제할 유저를 찾을 수 없습니다.");
+            throw new GeneralException(GeneralErrorCode.NOT_FOUND);
         }
 
         userRepository.deleteByUsername(username);

@@ -1,4 +1,4 @@
-package com.stayfit.server.global.auth.jwt.entity;
+package com.stayfit.server.global.auth.entity;
 
 import com.stayfit.server.global.entity.BaseEntity;
 import jakarta.persistence.*;

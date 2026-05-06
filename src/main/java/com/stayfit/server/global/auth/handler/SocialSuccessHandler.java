@@ -1,8 +1,8 @@
 package com.stayfit.server.global.auth.handler;
 
-import com.stayfit.server.global.auth.dto.CustomOAuth2User;
-import com.stayfit.server.global.auth.jwt.JwtUtil;
-import com.stayfit.server.global.auth.jwt.service.JwtService;
+import com.stayfit.server.global.auth.principal.CustomOAuth2User;
+import com.stayfit.server.global.auth.util.JwtUtil;
+import com.stayfit.server.global.auth.service.JwtService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
