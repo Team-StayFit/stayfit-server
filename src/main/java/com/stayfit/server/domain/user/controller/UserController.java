@@ -3,6 +3,8 @@ package com.stayfit.server.domain.user.controller;
 import com.stayfit.server.domain.user.dto.UserReqDTO;
 import com.stayfit.server.domain.user.dto.UserResponseDTO;
 import com.stayfit.server.domain.user.service.UserService;
+import com.stayfit.server.global.apiPayload.ApiResponse;
+import com.stayfit.server.global.apiPayload.code.GeneralSuccessCode;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -24,10 +26,10 @@ public class UserController {
      * POST /api/v1/users/exists
      */
     @PostMapping("/exists")
-    public ResponseEntity<Boolean> checkUserExists(
+    public ApiResponse<Boolean> checkUserExists(
             @Valid @RequestBody UserReqDTO.Exist dto
     ) {
-        return ResponseEntity.ok(userService.existUser(dto));
+        return ApiResponse.onSuccess(GeneralSuccessCode.OK,userService.existUser(dto));
     }
 
     /**
@@ -35,12 +37,12 @@ public class UserController {
      * POST /api/v1/users
      */
     @PostMapping
-    public ResponseEntity<Map<String, Long>> join(
+    public ApiResponse<Map<String, Long>> join(
             @Valid @RequestBody UserReqDTO.Join dto
     ) {
         Long id = userService.addUser(dto);
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(Collections.singletonMap("userEntityId", id));
+
+        return ApiResponse.onSuccess(GeneralSuccessCode.CREATED, Collections.singletonMap("userEntityId", id));
     }
 
     /**
@@ -48,12 +50,12 @@ public class UserController {
      * PATCH /api/v1/users/{userId}
      */
     @PatchMapping("/{userId}")
-    public ResponseEntity<Map<String, Long>> updateUserInfo(
+    public ApiResponse<Map<String, Long>> updateUserInfo(
             @PathVariable Long userId,
             @Valid @RequestBody UserReqDTO.Update dto
     ) {
         Long id = userService.updateUser(userId, dto);
-        return ResponseEntity.ok(Collections.singletonMap("userEntityId", id));
+        return ApiResponse.onSuccess(GeneralSuccessCode.OK, Collections.singletonMap("userEntityId", id));
     }
 
     /**
@@ -61,8 +63,8 @@ public class UserController {
      * GET /api/v1/users/me
      */
     @GetMapping("/me")
-    public ResponseEntity<UserResponseDTO.Detail> getMyInfo() {
-        return ResponseEntity.ok(userService.readUser());
+    public ApiResponse<UserResponseDTO.Detail> getMyInfo() {
+        return ApiResponse.onSuccess(GeneralSuccessCode.OK, userService.readUser());
     }
 
     /**
@@ -70,8 +72,8 @@ public class UserController {
      * DELETE /api/v1/users/me
      */
     @DeleteMapping("/me")
-    public ResponseEntity<UserResponseDTO.DeleteResult> deleteMe() {
+    public ApiResponse<UserResponseDTO.DeleteResult> deleteMe() {
         // 경로 변수나 DTO 없이 토큰 정보를 통해 본인을 안전하게 삭제
-        return ResponseEntity.ok(userService.deleteUser());
+        return ApiResponse.onSuccess(GeneralSuccessCode.OK, userService.deleteUser());
     }
 }
