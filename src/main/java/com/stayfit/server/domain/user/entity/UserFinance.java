@@ -34,4 +34,17 @@ public class UserFinance extends BaseEntity {
     @JoinColumn(name = "user_id")
     private User user;
 
+
+    // 재무 정보 업데이트 메서드
+    public void updateFinanceInfo(Long capital, Long annualIncome, Long debtRepayment) {
+        if (capital != null) {
+            this.capital = capital;
+        }
+        if (annualIncome != null) {
+            this.annualIncome = annualIncome;
+        }
+        if (debtRepayment != null) {
+            this.debtRepayment = debtRepayment;
+        }
+    }
 }

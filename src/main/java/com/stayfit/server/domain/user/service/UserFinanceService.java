@@ -1,0 +1,40 @@
+package com.stayfit.server.domain.user.service;
+
+import com.stayfit.server.domain.user.dto.UserFinanceReqDTO;
+import com.stayfit.server.domain.user.dto.UserFinanceResDTO;
+import com.stayfit.server.domain.user.entity.User;
+import com.stayfit.server.domain.user.entity.UserFinance;
+import com.stayfit.server.domain.user.repository.UserFinanceRepository;
+import com.stayfit.server.domain.user.repository.UserRepository;
+import com.stayfit.server.global.apiPayload.code.GeneralErrorCode;
+import com.stayfit.server.global.apiPayload.exception.GeneralException;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class UserFinanceService {
+
+    private final UserRepository userRepository;
+    private final UserFinanceRepository userFinanceRepository;
+
+    public UserFinanceResDTO.Detail upsertFinanceInfo(Long userId, UserFinanceReqDTO.Update dto) {
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new GeneralException(GeneralErrorCode.NOT_FOUND));
+
+        UserFinance userFinance = userFinanceRepository.findById(userId)
+                .orElseGet(() -> userFinanceRepository.save(
+                        UserFinance.builder()
+                                .user(user)
+                                .capital(0L)
+                                .annualIncome(0L)
+                                .debtRepayment(0L)
+                                .build()
+                ));
+
+        userFinance.updateFinanceInfo(dto.capital(), dto.annualIncome(), dto.debtRepayment());
+
+        return UserFinanceResDTO.Detail.from(userFinance);
+    }
+}
