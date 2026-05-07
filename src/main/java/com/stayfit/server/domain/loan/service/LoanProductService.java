@@ -77,7 +77,7 @@ public class LoanProductService {
                                     .repaymentType(optDto.getRpay_type_nm())
                                     .rateType(optDto.getLend_rate_type_nm())
                                     .lendRateMin(optDto.getLend_rate_min())
-                                    .lend_rate_max(optDto.getLend_rate_max()) // 엔티티 필드명 주의
+                                    .lendRateMax(optDto.getLend_rate_max()) // 엔티티 필드명 주의
                                     .lendRateAvg(optDto.getLend_rate_avg())
                                     .mortgageType(optDto.getMrtg_type_nm())
                                     .loanProduct(product) // 연관관계 설정

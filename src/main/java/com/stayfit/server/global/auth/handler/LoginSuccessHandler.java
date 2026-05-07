@@ -2,6 +2,7 @@ package com.stayfit.server.global.auth.handler;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.stayfit.server.global.auth.dto.LoginResponse;
+import com.stayfit.server.global.auth.principal.PrincipalDetails;
 import com.stayfit.server.global.auth.util.JwtUtil;
 import com.stayfit.server.global.auth.service.JwtService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -26,13 +27,14 @@ public class LoginSuccessHandler implements AuthenticationSuccessHandler {
 
     @Override
     public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response, Authentication authentication) throws IOException {
-        String username = authentication.getName();
+        PrincipalDetails principal = (PrincipalDetails) authentication.getPrincipal();
+        Long userId = principal.getUserId();
         String role = authentication.getAuthorities().iterator().next().getAuthority();
 
-        String accessToken = jwtUtil.createJWT(username, role, true);
-        String refreshToken = jwtUtil.createJWT(username, role, false);
+        String accessToken = jwtUtil.createJWT(userId, role, true);
+        String refreshToken = jwtUtil.createJWT(userId, role, false);
 
-        jwtService.addRefresh(username, refreshToken);
+        jwtService.addRefresh(userId, refreshToken);
 
         // json 응답 처리
         LoginResponse loginResponse = new LoginResponse(accessToken, refreshToken);

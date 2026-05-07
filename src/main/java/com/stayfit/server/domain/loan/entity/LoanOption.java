@@ -24,7 +24,7 @@ public class LoanOption {
     private Double lendRateMin; // 최저 금리
 
     @Column(name = "lend_rate_max")
-    private Double lend_rate_max; // 최고 금리
+    private Double lendRateMax; // 최고 금리
 
     @Column(name = "lend_rate_avg")
     private Double lendRateAvg; // 평균 금리

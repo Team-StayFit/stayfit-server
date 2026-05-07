@@ -27,16 +27,15 @@ public class JwtService {
 
     // JWT Refresh 토큰 발급 후 저장
     @Transactional
-    public void addRefresh(String username, String refreshToken) {
+    public void addRefresh(Long userId, String refreshToken) {
 
-        // 기존 토큰 삭제
-        refreshTokenRepository.deleteByUsername(username);
+        // 기존 토큰 삭제 (repository 메서드도 deleteByUserId 로 변경 필요)
+        refreshTokenRepository.deleteByUserId(userId);
 
-        // JwtUtil을 사용하여 실제 토큰의 만료 시간을 가져옴
         String expiration = String.valueOf(jwtUtil.getExpiration(refreshToken));
 
         RefreshToken token = RefreshToken.builder()
-                .username(username)
+                .userId(userId)
                 .token(refreshToken)
                 .expiration(expiration)
                 .build();
@@ -58,8 +57,8 @@ public class JwtService {
 
     // 유저 기반 삭제 (탈퇴 시)
     @Transactional
-    public void removeRefreshUser(String username) {
-        refreshTokenRepository.deleteByUsername(username);
+    public void removeRefreshUser(Long userId) {
+        refreshTokenRepository.deleteByUserId(userId);
     }
 
     // 소셜 로그인 성공 후 쿠키(Refresh) -> 헤더 방식으로 응답
@@ -83,19 +82,19 @@ public class JwtService {
             throw new GeneralException(GeneralErrorCode.BAD_REQUEST);
         }
 
-        String username = jwtUtil.getUsername(refreshToken);
+        Long userId = jwtUtil.getUserId(refreshToken);
         String role = jwtUtil.getRole(refreshToken);
 
         // 신규 토큰 생성
-        String newAccessToken = jwtUtil.createJWT(username, role, true);
-        String newRefreshToken = jwtUtil.createJWT(username, role, false);
+        String newAccessToken = jwtUtil.createJWT(userId, role, true);
+        String newRefreshToken = jwtUtil.createJWT(userId, role, false);
         String newExpiration = String.valueOf(jwtUtil.getExpiration(newRefreshToken));
 
         // DB 갱신 (직접 메서드 호출로 변경)
         this.removeRefresh(refreshToken);
 
         refreshTokenRepository.save(RefreshToken.builder()
-                .username(username)
+                .userId(userId)
                 .token(newRefreshToken)
                 .expiration(newExpiration)
                 .build());
@@ -130,28 +129,24 @@ public class JwtService {
         }
 
         // 3. 기존 토큰에서 정보 추출
-        String username = jwtUtil.getUsername(refreshToken);
+        Long userId = jwtUtil.getUserId(refreshToken);
         String role = jwtUtil.getRole(refreshToken);
 
-        // 4. 새로운 토큰 세트 발급 (Rotation)
-        String newAccessToken = jwtUtil.createJWT(username, role, true);
-        String newRefreshToken = jwtUtil.createJWT(username, role, false);
+        String newAccessToken = jwtUtil.createJWT(userId, role, true);
+        String newRefreshToken = jwtUtil.createJWT(userId, role, false);
 
-        // 신규 토큰의 실제 만료 시간 추출
         String newExpiration = String.valueOf(jwtUtil.getExpiration(newRefreshToken));
 
-        // 5. DB 갱신: 기존 토큰 제거 후 신규 저장
         this.removeRefresh(refreshToken);
 
         RefreshToken tokenEntity = RefreshToken.builder()
-                .username(username)
+                .userId(userId)
                 .token(newRefreshToken)
                 .expiration(newExpiration)
                 .build();
 
         refreshTokenRepository.save(tokenEntity);
 
-        // 6. 리팩토링된 Record Builder 응답 반환
         return JWTResponseDTO.TokenInfo.builder()
                 .accessToken(newAccessToken)
                 .refreshToken(newRefreshToken)

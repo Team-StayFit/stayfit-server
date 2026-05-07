@@ -43,14 +43,14 @@ public class JWTFilter extends OncePerRequestFilter {
             return;
         }
         // 인증 객체 생성 및 Context 저장
-        String username = jwtUtil.getUsername(accessToken);
+        Long userId = jwtUtil.getUserId(accessToken);
         String role = jwtUtil.getRole(accessToken);
 
         // 유저 엔티티를 매번 조회하기보다 토큰의 정보로 Authentication 객체 생성
         List<SimpleGrantedAuthority> authorities = Collections.singletonList(new SimpleGrantedAuthority(role));
 
         Authentication authToken = new UsernamePasswordAuthenticationToken(
-                username,
+                userId,
                 null, // 비밀번호는 보안상 인증 후 제거된 상태로 유지
                 authorities
         );

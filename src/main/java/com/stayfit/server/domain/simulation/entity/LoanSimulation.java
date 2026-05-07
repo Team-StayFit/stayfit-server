@@ -2,6 +2,7 @@ package com.stayfit.server.domain.simulation.entity;
 
 import com.stayfit.server.domain.loan.entity.LoanOption;
 import com.stayfit.server.domain.loan.entity.LoanProduct;
+import com.stayfit.server.domain.property.entity.Property;
 import com.stayfit.server.domain.simulation.enums.SimulationType;
 import com.stayfit.server.domain.user.entity.User;
 import com.stayfit.server.global.entity.BaseEntity;
@@ -23,6 +24,9 @@ public class LoanSimulation extends BaseEntity {
     @Column(name = "simulation_type")
     private SimulationType simulationType;
 
+    @Column(name = "snapshot_apartment_name")
+    private String snapshotApartmentName;
+
     @Column(name = "snapshot_price")
     private Long snapshotPrice;
 
@@ -38,6 +42,14 @@ public class LoanSimulation extends BaseEntity {
     @Column(name = "monthly_repayment")
     private Long monthlyRepayment;
 
+    // AI 맞춤형 추천 사유
+    @Column(name = "recommendation_reason", columnDefinition = "TEXT")
+    private String recommendationReason;
+
+    // AI 맞춤형 대출 상품 설명
+    @Column(name = "loan_description", columnDefinition = "TEXT")
+    private String loanDescription;
+
     // FK 연결
     @Setter
     @ManyToOne(fetch = FetchType.LAZY)
@@ -47,4 +59,8 @@ public class LoanSimulation extends BaseEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "option_id")
     private LoanOption loanOption;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "property_id")
+    private Property property;
 }
