@@ -1,6 +1,6 @@
-package com.stayfit.server.infrastructure.openapi.client;
+package com.stayfit.server.externalapi.client;
 
-import com.stayfit.server.infrastructure.openapi.dto.atp_infra.AptInfraResponse;
+import com.stayfit.server.externalapi.dto.atp_infra.AptInfraResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;

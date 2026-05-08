@@ -1,8 +1,8 @@
-package com.stayfit.server.infrastructure.openapi.client;
+package com.stayfit.server.externalapi.client;
 
 import com.stayfit.server.global.apiPayload.code.GeneralErrorCode;
 import com.stayfit.server.global.apiPayload.exception.GeneralException;
-import com.stayfit.server.infrastructure.openapi.dto.loan_basic.LoanProductResponse;
+import com.stayfit.server.externalapi.dto.loan_basic.LoanProductResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;

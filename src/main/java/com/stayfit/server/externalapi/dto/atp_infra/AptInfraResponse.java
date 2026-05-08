@@ -1,4 +1,4 @@
-package com.stayfit.server.infrastructure.openapi.dto.atp_infra;
+package com.stayfit.server.externalapi.dto.atp_infra;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;

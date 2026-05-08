@@ -1,7 +1,7 @@
 package com.stayfit.server.domain.property.entity;
 
 import com.stayfit.server.global.entity.BaseEntity;
-import com.stayfit.server.infrastructure.openapi.dto.apt_detail.AptDetailResponse;
+import com.stayfit.server.externalapi.dto.apt_detail.AptDetailResponse;
 import jakarta.persistence.*;
 import lombok.*;
 

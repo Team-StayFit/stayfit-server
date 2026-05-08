@@ -1,4 +1,4 @@
-package com.stayfit.server.infrastructure.openapi.dto.apt_trade;
+package com.stayfit.server.externalapi.dto.apt_trade;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;

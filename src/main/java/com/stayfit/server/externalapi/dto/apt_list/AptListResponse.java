@@ -1,4 +1,4 @@
-package com.stayfit.server.infrastructure.openapi.dto.apt_list;
+package com.stayfit.server.externalapi.dto.apt_list;
 
 import lombok.Data;
 

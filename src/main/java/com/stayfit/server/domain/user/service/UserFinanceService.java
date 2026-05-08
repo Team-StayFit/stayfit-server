@@ -29,11 +29,13 @@ public class UserFinanceService {
                                 .user(user)
                                 .capital(0L)
                                 .annualIncome(0L)
-                                .debtRepayment(0L)
+                                .totalDebtAmount(0L)
+                                .monthlyRepayment(0L)
+                                .isHomeOwner(false)
                                 .build()
                 ));
 
-        userFinance.updateFinanceInfo(dto.capital(), dto.annualIncome(), dto.debtRepayment());
+        userFinance.updateFinanceInfo(dto.capital(), dto.annualIncome(), dto.totalDebtAmount(), dto.monthlyRepayment(), dto.isHomeOwner());
 
         return UserFinanceResDTO.Detail.from(userFinance);
     }

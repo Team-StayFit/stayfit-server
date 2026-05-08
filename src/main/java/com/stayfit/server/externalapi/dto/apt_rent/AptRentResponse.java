@@ -1,4 +1,4 @@
-package com.stayfit.server.infrastructure.openapi.dto.apt_rent;
+package com.stayfit.server.externalapi.dto.apt_rent;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Data;

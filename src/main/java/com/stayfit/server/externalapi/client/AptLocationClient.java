@@ -1,8 +1,8 @@
-package com.stayfit.server.infrastructure.openapi.client;
+package com.stayfit.server.externalapi.client;
 
 // 카카오 아파트 x,y축 정보 수집을 위한 클래스
 
-import com.stayfit.server.infrastructure.openapi.dto.apt_location.AptLocationResponse;
+import com.stayfit.server.externalapi.dto.apt_location.AptLocationResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;

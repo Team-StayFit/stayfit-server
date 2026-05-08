@@ -1,4 +1,4 @@
-package com.stayfit.server.infrastructure.openapi.dto.apt_location;
+package com.stayfit.server.externalapi.dto.apt_location;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;

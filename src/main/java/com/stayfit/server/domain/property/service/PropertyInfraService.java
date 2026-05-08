@@ -7,8 +7,8 @@ import com.stayfit.server.domain.property.repository.PropertyInfrastructureRepos
 import com.stayfit.server.domain.property.repository.PropertyRepository;
 import com.stayfit.server.global.apiPayload.code.GeneralErrorCode;
 import com.stayfit.server.global.apiPayload.exception.GeneralException;
-import com.stayfit.server.infrastructure.openapi.client.AptInfraClient;
-import com.stayfit.server.infrastructure.openapi.dto.atp_infra.AptInfraResponse;
+import com.stayfit.server.externalapi.client.AptInfraClient;
+import com.stayfit.server.externalapi.dto.atp_infra.AptInfraResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

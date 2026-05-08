@@ -5,6 +5,8 @@ public class UserFinanceReqDTO {
     public record Update(
             Long capital,
             Long annualIncome,
-            Long debtRepayment
+            Long totalDebtAmount,
+            Long monthlyRepayment,
+            Boolean isHomeOwner
     ) {}
 }

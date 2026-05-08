@@ -5,7 +5,7 @@ import com.stayfit.server.domain.property.entity.PropertyTransaction;
 import com.stayfit.server.domain.property.enums.TransactionType;
 import com.stayfit.server.domain.property.repository.PropertyRepository;
 import com.stayfit.server.domain.property.repository.PropertyTransactionRepository;
-import com.stayfit.server.infrastructure.openapi.dto.apt_rent.AptRentResponse;
+import com.stayfit.server.externalapi.dto.apt_rent.AptRentResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.batch.core.configuration.annotation.StepScope;

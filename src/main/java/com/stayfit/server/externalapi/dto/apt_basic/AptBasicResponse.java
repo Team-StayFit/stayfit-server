@@ -1,8 +1,6 @@
-package com.stayfit.server.infrastructure.openapi.dto.apt_basic;
+package com.stayfit.server.externalapi.dto.apt_basic;
 
 import lombok.Data;
-
-import java.util.List;
 
 
 // 여기서 필요한 정보는 가구수, 시행사. 사용승인일, 전용면적별 세대현황

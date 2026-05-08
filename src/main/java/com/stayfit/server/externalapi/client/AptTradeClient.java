@@ -1,9 +1,9 @@
-package com.stayfit.server.infrastructure.openapi.client;
+package com.stayfit.server.externalapi.client;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.stayfit.server.global.apiPayload.code.GeneralErrorCode;
 import com.stayfit.server.global.apiPayload.exception.GeneralException;
-import com.stayfit.server.infrastructure.openapi.dto.apt_rent.AptRentResponse;
+import com.stayfit.server.externalapi.dto.apt_trade.AptTradeResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -15,19 +15,19 @@ import org.springframework.web.util.UriComponentsBuilder;
 @Component
 @RequiredArgsConstructor
 @Slf4j
-public class AptRentClient {
+public class AptTradeClient {
 
     private final RestTemplate restTemplate;
 
     @Value("${openapi.service-key}")
     private String serviceKey;
 
-    public AptRentResponse fetchAptRent(String lawdCd, String dealYMD, int pageNo) {
-        UriComponents builder = UriComponentsBuilder.fromUriString("https://apis.data.go.kr/1613000/RTMSDataSvcAptRent/getRTMSDataSvcAptRent")
+    public AptTradeResponse fetchAptTrade(String lawdCd, String dealYMD, int pageNo) {
+        UriComponents builder = UriComponentsBuilder.fromUriString("https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev")
                 .queryParam("LAWD_CD", lawdCd)
                 .queryParam("DEAL_YMD", dealYMD)
                 .queryParam("pageNo", pageNo)
-                .queryParam("numOfRows", 1000)
+                .queryParam("numOfRows", 100)
                 .queryParam("_type", "json")
                 .build();
 
@@ -42,7 +42,7 @@ public class AptRentClient {
                 rawResponse = rawResponse.replace("\"items\":\"\"", "\"items\":null");
             }
 
-            return new ObjectMapper().readValue(rawResponse, AptRentResponse.class);
+            return new ObjectMapper().readValue(rawResponse, AptTradeResponse.class);
         } catch (Exception e) {
             log.error("API 호출 중 예외 발생 {}", e.getMessage());
             throw new GeneralException(GeneralErrorCode.INTERNAL_SERVER_ERROR);

@@ -1,4 +1,4 @@
-package com.stayfit.server.infrastructure.openapi.dto.loan_basic;
+package com.stayfit.server.externalapi.dto.loan_basic;
 
 import lombok.Data;
 

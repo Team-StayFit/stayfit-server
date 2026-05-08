@@ -1,7 +1,7 @@
 package com.stayfit.server.batch.reader;
 
-import com.stayfit.server.infrastructure.openapi.client.AptRentClient;
-import com.stayfit.server.infrastructure.openapi.dto.apt_rent.AptRentResponse;
+import com.stayfit.server.externalapi.client.AptRentClient;
+import com.stayfit.server.externalapi.dto.apt_rent.AptRentResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.batch.core.configuration.annotation.StepScope;

@@ -10,14 +10,19 @@ public class UserFinanceResDTO {
             Long userId,
             Long capital,
             Long annualIncome,
-            Long debtRepayment
+            Long totalDebtAmount,
+            Long monthlyRepayment,
+            Boolean isHomeOwner
+
     ) {
         public static Detail from(UserFinance userFinance) {
             return Detail.builder()
                     .userId(userFinance.getId())
                     .capital(userFinance.getCapital())
                     .annualIncome(userFinance.getAnnualIncome())
-                    .debtRepayment(userFinance.getDebtRepayment())
+                    .totalDebtAmount(userFinance.getTotalDebtAmount())
+                    .monthlyRepayment(userFinance.getMonthlyRepayment())
+                    .isHomeOwner(userFinance.getIsHomeOwner())
                     .build();
         }
     }
