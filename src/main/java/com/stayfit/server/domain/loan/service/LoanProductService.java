@@ -11,6 +11,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+// TODO: 나중에 헷갈리지 않게 클래스 명 리펙토링 필요!!
+
 @Service
 @RequiredArgsConstructor
 @Slf4j

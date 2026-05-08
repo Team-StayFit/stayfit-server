@@ -35,3 +35,7 @@ out/
 
 ### VS Code ###
 .vscode/
+
+### QueryDSL ###
+/build/generated/
+/src/main/generated/ # 만약 querydslDir 경로를 build 밖으로 잡았다면 이것도 추가
