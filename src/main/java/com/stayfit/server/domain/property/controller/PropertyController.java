@@ -1,8 +1,11 @@
 package com.stayfit.server.domain.property.controller;
 
+import com.stayfit.server.domain.property.dto.PropertyReqDTO;
+import com.stayfit.server.domain.property.dto.PropertyResponseDTO;
 import com.stayfit.server.domain.property.service.*;
 import com.stayfit.server.global.apiPayload.ApiResponse;
 import com.stayfit.server.global.apiPayload.code.GeneralSuccessCode;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
@@ -18,6 +21,7 @@ public class PropertyController {
     private final PropertyDetailInfoService propertyDetailInfoService;
     private final PropertyLocationService propertyLocationService;
     private final PropertyInfraService propertyInfraService;
+    private final PropertyService propertyService;
 
     /**
      * 특정 아파트 목록 수집 (테스트용)
@@ -123,5 +127,14 @@ public class PropertyController {
         log.info("아파트 인프라 단건 동기화 요청 -> kaptCode: {}", kaptCode);
         propertyInfraService.syncPropertyInfra(kaptCode);
         return ApiResponse.onSuccess(GeneralSuccessCode.OK, "아파트 인프라 일괄 동기화 완료");
+    }
+
+    @GetMapping("/search")
+    public ApiResponse<PropertyResponseDTO.ResultList> searchProperties(
+            @Valid @ModelAttribute PropertyReqDTO.Search condition
+            ) {
+        PropertyResponseDTO.ResultList result = propertyService.searchProperties(condition);
+
+        return ApiResponse.onSuccess(GeneralSuccessCode.OK, result);
     }
 }
