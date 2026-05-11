@@ -9,7 +9,7 @@ import java.util.List;
 public class LoanResponseDTO {
 
     @Builder
-    public record ResultList(
+    public record LoanSearchResultList(
             Integer totalCount,
             List<ProductDetail> loans
     ) {}

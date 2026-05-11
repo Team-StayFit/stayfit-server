@@ -6,5 +6,5 @@ import com.stayfit.server.domain.loan.entity.LoanProduct;
 import java.util.List;
 
 public interface LoanProductRepositoryCustom {
-    List<LoanProduct> searchLoans(LoanReqDTO.Search condition);
+    List<LoanProduct> searchLoans(LoanReqDTO.LoanSearchCondition condition);
 }

@@ -1,8 +1,12 @@
 package com.stayfit.server.domain.user.dto;
 
+import com.fasterxml.jackson.databind.PropertyNamingStrategies;
+import com.fasterxml.jackson.databind.annotation.JsonNaming;
+
 public class UserFinanceReqDTO {
 
-    public record Update(
+    @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
+    public record UpdateUserFinanceRequest(
             Long capital,
             Long annualIncome,
             Long totalDebtAmount,

@@ -1,5 +1,6 @@
 package com.stayfit.server.domain.simulation.controller;
 
+import com.stayfit.server.domain.loan.controller.LoanProductControllerDocs;
 import com.stayfit.server.domain.loan.entity.LoanOption;
 import com.stayfit.server.domain.loan.repository.LoanOptionRepository;
 import com.stayfit.server.domain.loan.repository.LoanProductRepository;
@@ -23,7 +24,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/simulations")
-public class LoanSimulationController {
+public class LoanSimulationController implements LoanSimulationControllerDocs {
 
     private final LoanSimulationService loanSimulationService;
     private final UserFinanceRepository userFinanceRepository;
@@ -34,6 +35,7 @@ public class LoanSimulationController {
      * 대출 시뮬레이션 계산 API
      * POST /api/v1/simulations/calculate
      */
+    @Override
     @PostMapping("/calculate")
     public ResponseEntity<LoanSimulationResponseDTO.Result> calculateLoan(
             @Valid @RequestBody LoanSimulationReqDTO.Calculate request,

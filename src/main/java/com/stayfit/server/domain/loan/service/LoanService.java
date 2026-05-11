@@ -17,7 +17,7 @@ public class LoanService {
     private final LoanProductRepository loanProductRepository;
 
     @Transactional(readOnly = true)
-    public LoanResponseDTO.ResultList searchLoanProducts(LoanReqDTO.Search condition) {
+    public LoanResponseDTO.LoanSearchResultList searchLoanProducts(LoanReqDTO.LoanSearchCondition condition) {
 
         // QueryDSL 레포지토리를 통해 동적 필터링된 엔티티 리스트 조회
         List<LoanProduct> products = loanProductRepository.searchLoans(condition);
@@ -33,7 +33,7 @@ public class LoanService {
                 })
                 .toList();
 
-        return LoanResponseDTO.ResultList.builder()
+        return LoanResponseDTO.LoanSearchResultList.builder()
                 .totalCount(productDetails.size())
                 .loans(productDetails)
                 .build();

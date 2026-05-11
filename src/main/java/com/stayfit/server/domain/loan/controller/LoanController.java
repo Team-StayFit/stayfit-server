@@ -7,23 +7,21 @@ import com.stayfit.server.global.apiPayload.ApiResponse;
 import com.stayfit.server.global.apiPayload.code.GeneralSuccessCode;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/v1/loans")
 @RequiredArgsConstructor
-public class LoanController {
+public class LoanController implements LoanControllerDocs {
 
     private final LoanService loanService;
 
-    @GetMapping("/search")
-    public ApiResponse<LoanResponseDTO.ResultList> searchLoans(
-            @ModelAttribute @Valid LoanReqDTO.Search condition
-            ) {
-        LoanResponseDTO.ResultList result = loanService.searchLoanProducts(condition);
+    @PostMapping("/search")
+    @Override
+    public ApiResponse<LoanResponseDTO.LoanSearchResultList> searchLoans(
+            @RequestBody @Valid LoanReqDTO.LoanSearchCondition condition
+    ) {
+        LoanResponseDTO.LoanSearchResultList result = loanService.searchLoanProducts(condition);
         return ApiResponse.onSuccess(GeneralSuccessCode.OK, result);
     }
 }

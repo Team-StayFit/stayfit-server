@@ -30,7 +30,7 @@ public class PropertyRepositoryImpl implements PropertyRepositoryCustom{
 
 
     @Override
-    public List<PropertyResponseDTO.PropertyInfo> searchProperties(PropertyReqDTO.Search condition) {
+    public List<PropertyResponseDTO.PropertyInfo> searchProperties(PropertyReqDTO.PropertySearchCondition condition) {
         return queryFactory
                 .from(property)
                 .join(property.addressCode, addressCode)

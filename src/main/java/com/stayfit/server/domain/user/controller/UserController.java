@@ -19,7 +19,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/v1/users")
 @RequiredArgsConstructor
-public class UserController {
+public class UserController implements UserControllerDocs {
 
     private final UserService userService;
 
@@ -27,6 +27,7 @@ public class UserController {
      * 1. 아이디 중복 확인
      * POST /api/v1/users/exists
      */
+    @Override
     @PostMapping("/exists")
     public ApiResponse<Boolean> checkUserExists(
             @Valid @RequestBody UserReqDTO.Exist dto
@@ -38,6 +39,7 @@ public class UserController {
      * 2. 회원 가입
      * POST /api/v1/users
      */
+    @Override
     @PostMapping
     public ApiResponse<Map<String, Long>> join(
             @Valid @RequestBody UserReqDTO.Join dto
@@ -51,6 +53,7 @@ public class UserController {
      * 3. 회원 정보 수정(자체 로그인)
      * PATCH /api/v1/users/{userId}
      */
+    @Override
     @PatchMapping("/me")
     public ApiResponse<Map<String, Long>> updateUserInfo(
             @AuthenticationPrincipal PrincipalDetails principal,
@@ -64,6 +67,7 @@ public class UserController {
      * 4. 내 정보 조회
      * GET /api/v1/users/me
      */
+    @Override
     @GetMapping("/me")
     public ApiResponse<UserResponseDTO.Detail> getMyInfo(
             @AuthenticationPrincipal PrincipalDetails principal
@@ -75,6 +79,7 @@ public class UserController {
      * 5. 회원 탈퇴
      * DELETE /api/v1/users/me
      */
+    @Override
     @DeleteMapping("/me")
     public ApiResponse<UserResponseDTO.DeleteResult> deleteMe(
             @AuthenticationPrincipal PrincipalDetails principal

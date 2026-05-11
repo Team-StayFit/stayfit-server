@@ -10,6 +10,7 @@ import com.stayfit.server.global.apiPayload.code.GeneralErrorCode;
 import com.stayfit.server.global.apiPayload.exception.GeneralException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -18,7 +19,8 @@ public class UserFinanceService {
     private final UserRepository userRepository;
     private final UserFinanceRepository userFinanceRepository;
 
-    public UserFinanceResDTO.Detail upsertFinanceInfo(Long userId, UserFinanceReqDTO.Update dto) {
+    @Transactional
+    public UserFinanceResDTO.UserFinanceDetailResult upsertFinanceInfo(Long userId, UserFinanceReqDTO.UpdateUserFinanceRequest dto) {
 
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new GeneralException(GeneralErrorCode.NOT_FOUND));
@@ -37,6 +39,6 @@ public class UserFinanceService {
 
         userFinance.updateFinanceInfo(dto.capital(), dto.annualIncome(), dto.totalDebtAmount(), dto.monthlyRepayment(), dto.isHomeOwner());
 
-        return UserFinanceResDTO.Detail.from(userFinance);
+        return UserFinanceResDTO.UserFinanceDetailResult.from(userFinance);
     }
 }

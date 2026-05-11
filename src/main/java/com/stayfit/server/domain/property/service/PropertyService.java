@@ -16,10 +16,10 @@ public class PropertyService {
     private final PropertyRepository propertyRepository;
 
     @Transactional(readOnly = true)
-    public PropertyResponseDTO.ResultList searchProperties(PropertyReqDTO.Search condition) {
+    public PropertyResponseDTO.PropertySearchResultList searchProperties(PropertyReqDTO.PropertySearchCondition condition) {
         List<PropertyResponseDTO.PropertyInfo> properties = propertyRepository.searchProperties(condition);
 
-        return PropertyResponseDTO.ResultList.builder()
+        return PropertyResponseDTO.PropertySearchResultList.builder()
                 .totalCount(properties.size())
                 .properties(properties)
                 .build();

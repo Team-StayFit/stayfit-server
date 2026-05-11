@@ -6,5 +6,5 @@ import com.stayfit.server.domain.property.dto.PropertyResponseDTO;
 import java.util.List;
 
 public interface PropertyRepositoryCustom {
-    List<PropertyResponseDTO.PropertyInfo> searchProperties(PropertyReqDTO.Search condition);
+    List<PropertyResponseDTO.PropertyInfo> searchProperties(PropertyReqDTO.PropertySearchCondition condition);
 }

@@ -11,11 +11,12 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/v1/admin/loans")
 @RequiredArgsConstructor
-public class LoanProductController {
+public class LoanProductController implements LoanProductControllerDocs {
 
     private final LoanProductService loanProductService;
 
     @PostMapping("/sync")
+    @Override
     public ApiResponse<String> syncLoans() {
         loanProductService.syncLoanProducts();
         return ApiResponse.onSuccess(GeneralSuccessCode.OK, "금융 상품 데이터 수집 완료");

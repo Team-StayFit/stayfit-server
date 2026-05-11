@@ -16,16 +16,17 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/v1/users/me/finance")
 @RequiredArgsConstructor
-public class UserFinanceController {
+public class UserFinanceController implements UserFinanceControllerDocs {
 
     private final UserFinanceService userFinanceService;
 
+    @Override
     @PatchMapping
-    public ApiResponse<UserFinanceResDTO.Detail> updateMyFinance(
+    public ApiResponse<UserFinanceResDTO.UserFinanceDetailResult> updateMyFinance(
             @AuthenticationPrincipal PrincipalDetails principal,
-            @RequestBody UserFinanceReqDTO.Update request
+            @RequestBody UserFinanceReqDTO.UpdateUserFinanceRequest request
             ) {
-        UserFinanceResDTO.Detail response = userFinanceService.upsertFinanceInfo(principal.getUserId(), request);
+        UserFinanceResDTO.UserFinanceDetailResult response = userFinanceService.upsertFinanceInfo(principal.getUserId(), request);
         return ApiResponse.onSuccess(GeneralSuccessCode.OK, response);
     }
 }

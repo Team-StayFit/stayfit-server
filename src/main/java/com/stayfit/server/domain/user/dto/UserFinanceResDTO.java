@@ -1,12 +1,15 @@
 package com.stayfit.server.domain.user.dto;
 
+import com.fasterxml.jackson.databind.PropertyNamingStrategies;
+import com.fasterxml.jackson.databind.annotation.JsonNaming;
 import com.stayfit.server.domain.user.entity.UserFinance;
 import lombok.Builder;
 
 public class UserFinanceResDTO {
 
+    @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
     @Builder
-    public record Detail(
+    public record UserFinanceDetailResult(
             Long userId,
             Long capital,
             Long annualIncome,
@@ -15,8 +18,8 @@ public class UserFinanceResDTO {
             Boolean isHomeOwner
 
     ) {
-        public static Detail from(UserFinance userFinance) {
-            return Detail.builder()
+        public static UserFinanceDetailResult from(UserFinance userFinance) {
+            return UserFinanceDetailResult.builder()
                     .userId(userFinance.getId())
                     .capital(userFinance.getCapital())
                     .annualIncome(userFinance.getAnnualIncome())

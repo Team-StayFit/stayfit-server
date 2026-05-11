@@ -1,7 +1,6 @@
 package com.stayfit.server.domain.property.dto;
 
 import com.stayfit.server.domain.property.enums.InfraCategory;
-import jakarta.validation.constraints.NotBlank;
 import lombok.Builder;
 
 import java.util.List;
@@ -9,7 +8,7 @@ import java.util.List;
 public class PropertyResponseDTO {
 
     @Builder
-    public record ResultList(
+    public record PropertySearchResultList(
             Integer totalCount,
             List<PropertyInfo> properties
     ) {}

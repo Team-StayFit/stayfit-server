@@ -20,7 +20,7 @@ public class LoanProductRepositoryImpl implements LoanProductRepositoryCustom {
 
 
     @Override
-    public List<LoanProduct> searchLoans(LoanReqDTO.Search condition) {
+    public List<LoanProduct> searchLoans(LoanReqDTO.LoanSearchCondition condition) {
         return queryFactory
                 .selectFrom(loanProduct).distinct()
                 .leftJoin(loanProduct.options, loanOption).fetchJoin()

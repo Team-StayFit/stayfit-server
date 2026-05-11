@@ -54,11 +54,6 @@ public class UserService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new GeneralException(GeneralErrorCode.NOT_FOUND));
 
-        // 본인 확인 (소셜 유저의 비밀번호 변경 방지 등)
-        if (user.getPassword() == null || user.getPassword().isBlank()) {
-            throw new GeneralException(GeneralErrorCode.FORBIDDEN);
-        }
-
         user.updateUser(dto.nickname(), dto.email());
 
         return user.getId();
