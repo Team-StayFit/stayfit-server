@@ -28,11 +28,12 @@ public class JwtUtil {
         this.refreshTokenExpiresIn = refreshExpiry;
     }
 
-    // JWT 클레임 username 파싱
-    public String getUsername(String token) {
-        return parseClaims(token).getSubject(); // "sub"는 getSubject()로 가져올 수 있음
+    // JWT 클레임 userId 파싱
+    public Long getUserId(String token) {
+        // subject는 무조건 String으로 저장되므로 꺼내서 Long으로 파싱합니다.
+        String subject = parseClaims(token).getSubject();
+        return Long.parseLong(subject);
     }
-
     // JWT 클레임 role 파싱
     public String getRole(String token) {
         return parseClaims(token).get("role", String.class);
@@ -56,13 +57,13 @@ public class JwtUtil {
     }
 
     // JWT(Access/Refresh) 생성
-    public String createJWT(String username, String role, Boolean isAccess) {
+    public String createJWT(Long userId, String role, Boolean isAccess) {
         long now = System.currentTimeMillis();
         long expiry = isAccess ? accessTokenExpiresIn : refreshTokenExpiresIn;
         String type = isAccess ? "access" : "refresh";
 
         return Jwts.builder()
-                .subject(username) // sub 설정
+                .subject(String.valueOf(userId))
                 .claim("role", role)
                 .claim("type", type)
                 .issuedAt(new Date(now))

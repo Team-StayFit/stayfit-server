@@ -1,8 +1,11 @@
 package com.stayfit.server.domain.property.controller;
 
+import com.stayfit.server.domain.property.dto.PropertyReqDTO;
+import com.stayfit.server.domain.property.dto.PropertyResponseDTO;
 import com.stayfit.server.domain.property.service.*;
 import com.stayfit.server.global.apiPayload.ApiResponse;
 import com.stayfit.server.global.apiPayload.code.GeneralSuccessCode;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
@@ -11,18 +14,19 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/properties")
 @Slf4j
-public class PropertyController {
+public class PropertyController implements PropertyControllerDocs {
 
     private final PropertyListService propertyListService;
     private final PropertyBasicInfoService propertyBasicInfoService;
     private final PropertyDetailInfoService propertyDetailInfoService;
     private final PropertyLocationService propertyLocationService;
     private final PropertyInfraService propertyInfraService;
+    private final PropertyService propertyService;
 
     /**
      * 특정 아파트 목록 수집 (테스트용)
      */
-
+    @Override
     @PostMapping("/list")
     public ApiResponse<String> syncPropertyList(@RequestParam(name = "bjdCode") String bjdCode) {
         log.info("아파트 목록 수집 요청 수신 - 법정동 코드: {}", bjdCode);
@@ -34,7 +38,7 @@ public class PropertyController {
     /**
      * 아파트 전체 목록 수집 (배치 작업용)
      */
-
+    @Override
     @PostMapping("/list/sync")
     public ApiResponse<String> syncAllPropertyList() {
         log.info("서울시 아파트 데이터 전체 수집 요청");
@@ -46,7 +50,7 @@ public class PropertyController {
     /**
      * 특정 아파트 기본 정보 수집 (테스트용)
      */
-
+    @Override
     @PostMapping("/{kaptCode}/basic")
     public ApiResponse<String> syncPropertyBasic(@PathVariable String kaptCode) {
         propertyBasicInfoService.syncPropertyBasicInfo(kaptCode);
@@ -56,6 +60,7 @@ public class PropertyController {
     /**
      * 아파트 전체 기본 정보 수집 (배치 작업용)
      */
+    @Override
     @PostMapping("/basic/sync")
     public ApiResponse<String> syncAllPropertyBasic() {
         log.info("서울시 전체 아파트 기본 정보 배치 동기화 시작");
@@ -66,7 +71,7 @@ public class PropertyController {
     /**
      * 특정 아파트 상세 정보 수집 (테스트용)
      */
-
+    @Override
     @PostMapping("/{kaptCode}/details")
     public ApiResponse<String> syncPropertyDetail(@PathVariable String kaptCode) {
         propertyDetailInfoService.syncPropertyDetailInfo(kaptCode);
@@ -76,7 +81,7 @@ public class PropertyController {
     /**
      * 아파트 전체 상세 정보 수집 (테스트용)
      */
-
+    @Override
     @PostMapping("/details/sync")
     public ApiResponse<String> syncAllPropertyDetails() {
         log.info("서울시 전체 아파트 상세 정보 배치 동기화 시작");
@@ -87,6 +92,7 @@ public class PropertyController {
     /**
      * 아파트 좌표 정보 수집
      */
+    @Override
     @PostMapping("/locations/sync")
     public ApiResponse<String> syncAllLocations() {
         log.info("아파트 전체 좌표 동기화 시작");
@@ -97,6 +103,7 @@ public class PropertyController {
     /**
      * 아파트 좌표 정보 수집 (테스트용)
      */
+    @Override
     @PostMapping("/{kaptCode}/location")
     public ApiResponse<String> syncLocationByCode(@PathVariable String kaptCode) {
         log.info("특정 아파트 좌표 동기화 시작 -> kaptCode: {}", kaptCode);
@@ -107,6 +114,7 @@ public class PropertyController {
     /**
      * 모든 아파트 인프라 정보 수집
      */
+    @Override
     @PostMapping("/infra/sync")
     public ApiResponse<String> syncAllPropertyInfra() {
         log.info("전체 아파트 인프라 일괄 동기화 요청");
@@ -118,10 +126,22 @@ public class PropertyController {
     /**
      * 특정 아파트 인프라 정보 수집
      */
+    @Override
     @PostMapping("/{kaptCode}/infra")
     public ApiResponse<String> syncPropertyInfra(@PathVariable String kaptCode) {
         log.info("아파트 인프라 단건 동기화 요청 -> kaptCode: {}", kaptCode);
         propertyInfraService.syncPropertyInfra(kaptCode);
         return ApiResponse.onSuccess(GeneralSuccessCode.OK, "아파트 인프라 일괄 동기화 완료");
+    }
+
+    // 사용자 아파트 추천 api
+    @Override
+    @PostMapping("/search")
+    public ApiResponse<PropertyResponseDTO.PropertySearchResultList> searchProperties(
+            @Valid @RequestBody PropertyReqDTO.PropertySearchCondition condition
+            ) {
+        PropertyResponseDTO.PropertySearchResultList result = propertyService.searchProperties(condition);
+
+        return ApiResponse.onSuccess(GeneralSuccessCode.OK, result);
     }
 }

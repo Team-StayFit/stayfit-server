@@ -16,7 +16,7 @@ public class RefreshToken extends BaseEntity { // BaseEntity 상속으로 create
     private Long id;
 
     @Column(nullable = false)
-    private String username;
+    private Long userId;
 
     @Column(nullable = false, length = 512)
     private String token;

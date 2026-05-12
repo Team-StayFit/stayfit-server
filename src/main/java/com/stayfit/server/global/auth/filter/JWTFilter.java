@@ -1,5 +1,8 @@
 package com.stayfit.server.global.auth.filter;
 
+import com.stayfit.server.domain.user.entity.User;
+import com.stayfit.server.domain.user.enums.Role;
+import com.stayfit.server.global.auth.principal.PrincipalDetails;
 import com.stayfit.server.global.auth.util.JwtUtil;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -43,15 +46,26 @@ public class JWTFilter extends OncePerRequestFilter {
             return;
         }
         // 인증 객체 생성 및 Context 저장
-        String username = jwtUtil.getUsername(accessToken);
+        Long userId = jwtUtil.getUserId(accessToken);
         String role = jwtUtil.getRole(accessToken);
 
         // 유저 엔티티를 매번 조회하기보다 토큰의 정보로 Authentication 객체 생성
-        List<SimpleGrantedAuthority> authorities = Collections.singletonList(new SimpleGrantedAuthority(role));
+        String authorityRole = role.startsWith("ROLE_") ? role : "ROLE_" + role;
+        List<SimpleGrantedAuthority> authorities = Collections.singletonList(new SimpleGrantedAuthority(authorityRole));
 
+        System.out.println("DEBUG: UserID = " + userId + ", Authority = " + authorityRole);
+
+        User userEntity = User.builder()
+                .id(userId)
+                .role(Role.valueOf(role))
+                .build();
+
+        PrincipalDetails principalDetails = new PrincipalDetails(userEntity);
+
+// 3. 생성한 PrincipalDetails 객체를 인증 토큰에 넣습니다.
         Authentication authToken = new UsernamePasswordAuthenticationToken(
-                username,
-                null, // 비밀번호는 보안상 인증 후 제거된 상태로 유지
+                principalDetails,
+                null,
                 authorities
         );
 

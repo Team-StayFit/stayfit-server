@@ -4,12 +4,14 @@ import com.stayfit.server.domain.loan.entity.LoanOption;
 import com.stayfit.server.domain.loan.entity.LoanProduct;
 import com.stayfit.server.domain.loan.enums.FinanceGroup;
 import com.stayfit.server.domain.loan.repository.LoanProductRepository;
-import com.stayfit.server.infrastructure.openapi.client.LoanProductClient;
-import com.stayfit.server.infrastructure.openapi.dto.loan_basic.LoanProductResponse;
+import com.stayfit.server.externalapi.client.LoanProductClient;
+import com.stayfit.server.externalapi.dto.loan_basic.LoanProductResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+// TODO: 나중에 헷갈리지 않게 클래스 명 리펙토링 필요!!
 
 @Service
 @RequiredArgsConstructor
@@ -77,7 +79,7 @@ public class LoanProductService {
                                     .repaymentType(optDto.getRpay_type_nm())
                                     .rateType(optDto.getLend_rate_type_nm())
                                     .lendRateMin(optDto.getLend_rate_min())
-                                    .lend_rate_max(optDto.getLend_rate_max()) // 엔티티 필드명 주의
+                                    .lendRateMax(optDto.getLend_rate_max()) // 엔티티 필드명 주의
                                     .lendRateAvg(optDto.getLend_rate_avg())
                                     .mortgageType(optDto.getMrtg_type_nm())
                                     .loanProduct(product) // 연관관계 설정

@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/v1/jwt")
 @RequiredArgsConstructor
-public class AuthController {
+public class AuthController implements AuthControllerDocs {
 
     private final JwtService jwtService;
 
@@ -24,6 +24,7 @@ public class AuthController {
      * 1. 소셜 로그인 쿠키 방식의 Refresh 토큰을 헤더 방식으로 교환
      * POST /api/v1/jwt/exchange
      */
+    @Override
     @PostMapping("/exchange")
     public ResponseEntity<JWTResponseDTO.TokenInfo> jwtExchangeApi(
             HttpServletRequest request,
@@ -37,6 +38,7 @@ public class AuthController {
      * 2. Refresh 토큰으로 Access 토큰 재발급 (Rotate 포함)
      * POST /api/v1/jwt/refresh
      */
+    @Override
     @PostMapping("/refresh")
     public ResponseEntity<JWTResponseDTO.TokenInfo> jwtRefreshApi(
             @Validated @RequestBody RefreshRequestDTO.Renew dto

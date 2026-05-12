@@ -5,7 +5,7 @@ import com.stayfit.server.batch.processor.AptTradeItemProcessor;
 import com.stayfit.server.batch.reader.AptTradeItemReader;
 import com.stayfit.server.batch.writer.AptTradeItemWriter;
 import com.stayfit.server.domain.property.entity.PropertyTransaction;
-import com.stayfit.server.infrastructure.openapi.dto.apt_trade.AptTradeResponse;
+import com.stayfit.server.externalapi.dto.apt_trade.AptTradeResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.batch.core.*;

@@ -5,7 +5,7 @@ import com.stayfit.server.batch.processor.AptRentItemProcessor;
 import com.stayfit.server.batch.reader.AptRentItemReader;
 import com.stayfit.server.batch.writer.AptRentItemWriter;
 import com.stayfit.server.domain.property.entity.PropertyTransaction;
-import com.stayfit.server.infrastructure.openapi.dto.apt_rent.AptRentResponse;
+import com.stayfit.server.externalapi.dto.apt_rent.AptRentResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.batch.core.*;

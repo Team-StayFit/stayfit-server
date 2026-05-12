@@ -16,12 +16,13 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/properties")
-public class PropertyBatchController {
+public class PropertyBatchController implements PropertyBatchControllerDocs{
 
     private final JobLauncher asyncJobLauncher;
     private final Job importAptTradeJob;
     private final Job importAptRentJob;
 
+    @Override
     @PostMapping("/trade")
     public ApiResponse<String> runTradeBatch(
             @RequestParam String dealYMD
@@ -40,6 +41,7 @@ public class PropertyBatchController {
     }
 
     // --- 전월세 데이터 수집 API 추가 ---
+    @Override
     @PostMapping("/rent")
     public ApiResponse<String> runRentBatch(
             @RequestParam String dealYMD

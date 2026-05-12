@@ -1,7 +1,7 @@
 package com.stayfit.server.batch.reader;
 
-import com.stayfit.server.infrastructure.openapi.client.AptTradeClient;
-import com.stayfit.server.infrastructure.openapi.dto.apt_trade.AptTradeResponse;
+import com.stayfit.server.externalapi.client.AptTradeClient;
+import com.stayfit.server.externalapi.dto.apt_trade.AptTradeResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.batch.core.configuration.annotation.StepScope;

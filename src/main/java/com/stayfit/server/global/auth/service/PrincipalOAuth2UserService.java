@@ -4,7 +4,7 @@ import com.stayfit.server.domain.user.entity.User;
 import com.stayfit.server.domain.user.enums.Role;
 import com.stayfit.server.domain.user.enums.SocialType;
 import com.stayfit.server.domain.user.repository.UserRepository;
-import com.stayfit.server.global.auth.principal.CustomOAuth2User;
+import com.stayfit.server.global.auth.principal.PrincipalDetails;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.client.userinfo.DefaultOAuth2UserService;
@@ -48,7 +48,7 @@ public class PrincipalOAuth2UserService extends DefaultOAuth2UserService {
                     return existingUser.updateNickname(name);
                 })
                 .orElseGet(() -> {
-                    return User.builder()
+                    User newUser = User.builder()
                             .username(username)
                             .nickname(name)
                             .email(email)
@@ -57,14 +57,12 @@ public class PrincipalOAuth2UserService extends DefaultOAuth2UserService {
                             .socialType(SocialType.valueOf(registrationId.toUpperCase()))
                             .socialId(sub)
                             .build();
+
+                    return userRepository.save(newUser);
                 });
 
 
-        // 시큐리티 세션에 담길 CustomOAuth2User 객체 반환
-        return new CustomOAuth2User(
-                attributes,
-                Collections.singleton(new SimpleGrantedAuthority(user.getRole().name())),
-                user.getUsername()
-        );
+        // 시큐리티 세션에 담길 PrincipalDetails 객체 반환
+        return new PrincipalDetails(user, attributes);
     }
 }

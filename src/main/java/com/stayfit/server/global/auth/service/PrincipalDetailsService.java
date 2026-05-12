@@ -5,6 +5,7 @@ import com.stayfit.server.domain.user.enums.SocialType;
 import com.stayfit.server.domain.user.repository.UserRepository;
 import com.stayfit.server.global.apiPayload.code.GeneralErrorCode;
 import com.stayfit.server.global.apiPayload.exception.GeneralException;
+import com.stayfit.server.global.auth.principal.PrincipalDetails;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -24,10 +25,6 @@ public class PrincipalDetailsService implements UserDetailsService {
         User user = userRepository.findByUsernameAndSocialType(username, SocialType.LOCAL)
                 .orElseThrow(() -> new GeneralException(GeneralErrorCode.NOT_FOUND));
 
-        return org.springframework.security.core.userdetails.User.builder()
-                .username(user.getUsername())
-                .password(user.getPassword())
-                .roles(user.getRole().name())
-                .build();
+        return new PrincipalDetails(user);
     }
 }
