@@ -6,12 +6,15 @@ pipeline {
         // 젠킨스 Credentials에 등록한 AWS ID
         AWS_CREDENTIALS_ID = "aws-credentials"
         REGION = "ap-northeast-2"
+
+        CLUSTER_NAME = "stayfit-cluster"
+        SERVICE_NAME = "stayfit-task-service-1vs9fro6"
     }
 
     stages {
         stage('Checkout') {
             steps {
-                echo 'Checking out from GitHub...'
+                checkout scm
             }
         }
 
