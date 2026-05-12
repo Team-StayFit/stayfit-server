@@ -35,5 +35,17 @@ pipeline {
                 }
             }
         }
+
+        stage('Deploy to ECS') {
+            steps {
+                script {
+                    echo 'Updating ECS Service to Latest Image...'
+                    withAWS(credentials: "${AWS_CREDENTIALS_ID}", region: "${REGION}") {
+                        // 이 명령어가 실행되면 ECS가 ECR에서 새 이미지를 즉시 땡겨옵니다.
+                        sh "aws ecs update-service --cluster ${CLUSTER_NAME} --service ${SERVICE_NAME} --force-new-deployment"
+                    }
+                }
+            }
+        }
     }
 }
