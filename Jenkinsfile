@@ -1,20 +1,38 @@
 pipeline {
     agent any
+    environment {
+        // AWS ECR 주소
+        ECR_URL = "445567078622.dkr.ecr.ap-northeast-2.amazonaws.com/stayfit-server"
+        // 젠킨스 Credentials에 등록한 AWS ID
+        AWS_CREDENTIALS_ID = "aws-credentials"
+        REGION = "ap-northeast-2"
+    }
 
     stages {
         stage('Checkout') {
             steps {
-                // 이미 설정에서 Git을 연결했으므로 자동으로 가져옵니다.
                 echo 'Checking out from GitHub...'
             }
         }
 
         stage('Build') {
             steps {
-                echo 'Starting Spring Boot Build...'
-                // Gradle 사용 시 권한 부여 후 빌드
                 sh 'chmod +x gradlew'
                 sh './gradlew clean build -x test'
+            }
+        }
+
+        stage('Docker Build & Push') {
+            steps {
+                script {
+                    // AWS ECR 로그인 및 이미지 빌드/푸시
+                    withAWS(credentials: "${AWS_CREDENTIALS_ID}", region: "${REGION}") {
+                        sh "aws ecr get-login-password --region ${REGION} | docker login --username AWS --password-stdin ${ECR_URL}"
+                        sh "docker build -t stayfit-server ."
+                        sh "docker tag stayfit-server:latest ${ECR_URL}:latest"
+                        sh "docker push ${ECR_URL}:latest"
+                    }
+                }
             }
         }
     }
