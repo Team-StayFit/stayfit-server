@@ -137,7 +137,7 @@ public class JwtService {
 
         String newExpiration = String.valueOf(jwtUtil.getExpiration(newRefreshToken));
 
-        this.removeRefresh(refreshToken);
+//        this.removeRefresh(refreshToken);
 
         RefreshToken tokenEntity = RefreshToken.builder()
                 .userId(userId)
