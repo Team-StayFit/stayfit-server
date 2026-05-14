@@ -1,5 +1,7 @@
 package com.stayfit.server.global.auth.controller;
 
+import com.stayfit.server.global.apiPayload.ApiResponse;
+import com.stayfit.server.global.apiPayload.code.GeneralSuccessCode;
 import com.stayfit.server.global.auth.dto.JWTResponseDTO;
 import com.stayfit.server.global.auth.dto.RefreshRequestDTO;
 import com.stayfit.server.global.auth.service.JwtService;
@@ -26,12 +28,12 @@ public class AuthController implements AuthControllerDocs {
      */
     @Override
     @PostMapping("/exchange")
-    public ResponseEntity<JWTResponseDTO.TokenInfo> jwtExchangeApi(
+    public ApiResponse<JWTResponseDTO.TokenInfo> jwtExchangeApi(
             HttpServletRequest request,
             HttpServletResponse response
     ) {
         // 서비스에서 쿠키 추출, 검증, 신규 토큰 발급 및 기존 쿠키 삭제 수행
-        return ResponseEntity.ok(jwtService.cookie2Header(request, response));
+        return ApiResponse.onSuccess(GeneralSuccessCode.OK, jwtService.cookie2Header(request,response));
     }
 
     /**
@@ -40,10 +42,10 @@ public class AuthController implements AuthControllerDocs {
      */
     @Override
     @PostMapping("/refresh")
-    public ResponseEntity<JWTResponseDTO.TokenInfo> jwtRefreshApi(
+    public ApiResponse<JWTResponseDTO.TokenInfo> jwtRefreshApi(
             @Validated @RequestBody RefreshRequestDTO.Renew dto
     ) {
         // RTR(Refresh Token Rotation) 로직 수행
-        return ResponseEntity.ok(jwtService.refreshRotate(dto));
+        return ApiResponse.onSuccess(GeneralSuccessCode.OK, jwtService.refreshRotate(dto));
     }
 }

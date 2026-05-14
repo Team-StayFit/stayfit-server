@@ -1,5 +1,6 @@
 package com.stayfit.server.global.auth.controller;
 
+import com.stayfit.server.global.apiPayload.ApiResponse;
 import com.stayfit.server.global.auth.dto.JWTResponseDTO;
 import com.stayfit.server.global.auth.dto.RefreshRequestDTO;
 import io.swagger.v3.oas.annotations.Operation;
@@ -22,7 +23,7 @@ public interface AuthControllerDocs {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "토큰 교환 성공"),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "유효하지 않은 쿠키 또는 인증 실패")
     })
-    ResponseEntity<JWTResponseDTO.TokenInfo> jwtExchangeApi(
+    ApiResponse<JWTResponseDTO.TokenInfo> jwtExchangeApi(
             HttpServletRequest request,
             HttpServletResponse response
     );
@@ -35,7 +36,7 @@ public interface AuthControllerDocs {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "토큰 재발급 성공"),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Refresh 토큰 만료 또는 변조됨")
     })
-    ResponseEntity<JWTResponseDTO.TokenInfo> jwtRefreshApi(
+    ApiResponse<JWTResponseDTO.TokenInfo> jwtRefreshApi(
             @Validated @RequestBody RefreshRequestDTO.Renew dto
     );
 }
