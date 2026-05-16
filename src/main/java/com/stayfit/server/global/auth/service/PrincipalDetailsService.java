@@ -22,7 +22,7 @@ public class PrincipalDetailsService implements UserDetailsService {
     @Transactional(readOnly = true)
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        User user = userRepository.findByUsernameAndSocialType(username, SocialType.LOCAL)
+        User user = userRepository.findByEmailAndSocialType(username, SocialType.LOCAL)
                 .orElseThrow(() -> new GeneralException(GeneralErrorCode.NOT_FOUND));
 
         return new PrincipalDetails(user);

@@ -4,6 +4,7 @@ import com.stayfit.server.global.apiPayload.code.GeneralErrorCode;
 import com.stayfit.server.global.apiPayload.exception.GeneralException;
 import com.stayfit.server.global.auth.dto.JWTResponseDTO;
 import com.stayfit.server.global.auth.dto.RefreshRequestDTO;
+import com.stayfit.server.global.auth.principal.PrincipalDetails;
 import com.stayfit.server.global.auth.util.JwtUtil;
 import com.stayfit.server.global.auth.entity.RefreshToken;
 import com.stayfit.server.global.auth.respository.RefreshTokenRepository;
@@ -13,6 +14,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -146,6 +148,29 @@ public class JwtService {
                 .build();
 
         refreshTokenRepository.save(tokenEntity);
+
+        return JWTResponseDTO.TokenInfo.builder()
+                .accessToken(newAccessToken)
+                .refreshToken(newRefreshToken)
+                .build();
+    }
+
+    // 로컬 로그인 성공 후 JWT 토큰 발급
+    @Transactional
+    public JWTResponseDTO.TokenInfo issueTokenForLocalLogin(Authentication authentication) {
+        // 인증된 객체에서 principalDetails 추출
+        PrincipalDetails principalDetails = (PrincipalDetails) authentication.getPrincipal();
+        Long userId = principalDetails.getUserId();
+
+        // 권한 문자열 추출
+        String role = authentication.getAuthorities().iterator().next().getAuthority();
+        
+        // access, refresh 토큰 생성
+        String newAccessToken = jwtUtil.createJWT(userId, role, true);
+        String newRefreshToken = jwtUtil.createJWT(userId, role, false);
+
+        // db에 refresh 토큰 저장
+        this.addRefresh(userId, newRefreshToken);
 
         return JWTResponseDTO.TokenInfo.builder()
                 .accessToken(newAccessToken)
