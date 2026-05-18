@@ -8,7 +8,8 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-@Tag(name = "03. Property-Batch", description = "부동산 실거래 데이터 수집 관리 API")
+@Tag(name = "03. Property-Data-Pipeline",
+        description = "원천 데이터 수집 및 배치 시스템")
 public interface PropertyBatchControllerDocs {
 
     @Operation(
