@@ -28,52 +28,62 @@ public interface PropertyControllerDocs {
 
 
     // --- [관리자용 데이터 동기화 API 섹션] ---
-    @Tag(name = "03. Property-Admin", description = "부동산 데이터 수집 및 관리자용 API") // 관리자 그룹
+    @Tag(name = "03. Property-Data-Pipeline",
+            description = "원천 데이터 수집 및 배치 시스템") // 관리자 그룹
     @Operation(summary = "특정 법정동 아파트 목록 수집 API by 진현준")
     @PostMapping("/list")
     ApiResponse<String> syncPropertyList(@RequestParam(name = "bjdCode") String bjdCode);
 
-    @Tag(name = "03. Property-Admin")
+    @Tag(name = "03. Property-Data-Pipeline", 
+     description = "원천 데이터 수집 및 배치 시스템")
     @Operation(summary = "서울시 아파트 전체 목록 수집 API by 진현준")
     @PostMapping("/list/sync")
     ApiResponse<String> syncAllPropertyList();
 
-    @Tag(name = "03. Property-Admin")
+    @Tag(name = "03. Property-Data-Pipeline", 
+     description = "원천 데이터 수집 및 배치 시스템")
     @Operation(summary = "특정 아파트 기본 정보 수집 API by 진현준")
     @PostMapping("/{kaptCode}/basic")
     ApiResponse<String> syncPropertyBasic(@PathVariable String kaptCode);
 
-    @Tag(name = "03. Property-Admin")
+    @Tag(name = "03. Property-Data-Pipeline", 
+     description = "원천 데이터 수집 및 배치 시스템")
     @Operation(summary = "아파트 전체 기본 정보 동기화 API by 진현준")
     @PostMapping("/basic/sync")
     ApiResponse<String> syncAllPropertyBasic();
 
-    @Tag(name = "03. Property-Admin")
+    @Tag(name = "03. Property-Data-Pipeline", 
+     description = "원천 데이터 수집 및 배치 시스템")
     @Operation(summary = "특정 아파트 상세 정보 수집 API by 진현준")
     @PostMapping("/{kaptCode}/details")
     ApiResponse<String> syncPropertyDetail(@PathVariable String kaptCode);
 
-    @Tag(name = "03. Property-Admin")
+    @Tag(name = "03. Property-Data-Pipeline", 
+     description = "원천 데이터 수집 및 배치 시스템")
     @Operation(summary = "아파트 전체 상세 정보 동기화 API by 진현준")
     @PostMapping("/details/sync")
     ApiResponse<String> syncAllPropertyDetails();
 
-    @Tag(name = "03. Property-Admin")
+    @Tag(name = "03. Property-Data-Pipeline", 
+     description = "원천 데이터 수집 및 배치 시스템")
     @Operation(summary = "아파트 전체 좌표 정보 동기화 API by 진현준")
     @PostMapping("/locations/sync")
     ApiResponse<String> syncAllLocations();
 
-    @Tag(name = "03. Property-Admin")
+    @Tag(name = "03. Property-Data-Pipeline", 
+     description = "원천 데이터 수집 및 배치 시스템")
     @Operation(summary = "특정 아파트 좌표 정보 수집 API by 진현준")
     @PostMapping("/{kaptCode}/location")
     ApiResponse<String> syncLocationByCode(@PathVariable String kaptCode);
 
-    @Tag(name = "03. Property-Admin")
+    @Tag(name = "03. Property-Data-Pipeline", 
+     description = "원천 데이터 수집 및 배치 시스템")
     @Operation(summary = "전체 아파트 인프라 정보 동기화 API by 진현준")
     @PostMapping("/infra/sync")
     ApiResponse<String> syncAllPropertyInfra();
 
-    @Tag(name = "03. Property-Admin")
+    @Tag(name = "03. Property-Data-Pipeline", 
+     description = "원천 데이터 수집 및 배치 시스템")
     @Operation(summary = "특정 아파트 인프라 정보 수집 API by 진현준")
     @PostMapping("/{kaptCode}/infra")
     ApiResponse<String> syncPropertyInfra(@PathVariable String kaptCode);

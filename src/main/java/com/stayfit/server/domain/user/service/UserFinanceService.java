@@ -41,4 +41,12 @@ public class UserFinanceService {
 
         return UserFinanceResDTO.UserFinanceDetailResult.from(userFinance);
     }
+
+    @Transactional(readOnly = true)
+    public UserFinanceResDTO.UserFinanceDetailResult getFinanceInfo(Long userId) {
+        UserFinance userFinance = userFinanceRepository.findById(userId)
+                .orElseThrow(() -> new GeneralException(GeneralErrorCode.NOT_FOUND));
+
+        return UserFinanceResDTO.UserFinanceDetailResult.from(userFinance);
+    }
 }
