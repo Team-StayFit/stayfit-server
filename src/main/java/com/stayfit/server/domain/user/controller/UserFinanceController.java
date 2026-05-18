@@ -8,10 +8,7 @@ import com.stayfit.server.global.apiPayload.code.GeneralSuccessCode;
 import com.stayfit.server.global.auth.principal.PrincipalDetails;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/v1/users/me/finance")
@@ -27,6 +24,15 @@ public class UserFinanceController implements UserFinanceControllerDocs {
             @RequestBody UserFinanceReqDTO.UpdateUserFinanceRequest request
             ) {
         UserFinanceResDTO.UserFinanceDetailResult response = userFinanceService.upsertFinanceInfo(principal.getUserId(), request);
+        return ApiResponse.onSuccess(GeneralSuccessCode.OK, response);
+    }
+
+    @GetMapping
+    @Override
+    public ApiResponse<UserFinanceResDTO.UserFinanceDetailResult> getMyFinance(
+            @AuthenticationPrincipal PrincipalDetails principal
+    ) {
+        UserFinanceResDTO.UserFinanceDetailResult response = userFinanceService.getFinanceInfo(principal.getUserId());
         return ApiResponse.onSuccess(GeneralSuccessCode.OK, response);
     }
 }
