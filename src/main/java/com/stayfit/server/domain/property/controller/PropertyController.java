@@ -144,4 +144,12 @@ public class PropertyController implements PropertyControllerDocs {
 
         return ApiResponse.onSuccess(GeneralSuccessCode.OK, result);
     }
+
+    // Top5 인기 아파트 추천
+    @GetMapping("/ranking")
+    public ApiResponse<PropertyResponseDTO.PropertySearchResultList> getPropertyRanking() {
+        PropertyResponseDTO.PropertySearchResultList rankingList = propertyService.getTop5Properties();
+
+        return ApiResponse.onSuccess(GeneralSuccessCode.OK, rankingList);
+    }
 }
