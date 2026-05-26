@@ -158,7 +158,6 @@ public class PropertyRepositoryImpl implements PropertyRepositoryCustom{
     public List<PropertyResponseDTO.PropertyInfo> searchPropertiesByIds(List<Long> ids) {
         return queryFactory
                 .from(property)
-                // 기존 조인 구조는 100% 동일하게 가져갑니다 (DTO 채워야 하니까요)
                 .join(property.addressCode, addressCode)
                 .leftJoin(property.propertyTransactions, propertyTransaction)
                 .leftJoin(property.propertyDetail, propertyDetail)

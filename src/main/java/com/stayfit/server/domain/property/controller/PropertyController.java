@@ -147,6 +147,7 @@ public class PropertyController implements PropertyControllerDocs {
 
     // Top5 인기 아파트 추천
     @GetMapping("/ranking")
+    @Override
     public ApiResponse<PropertyResponseDTO.PropertySearchResultList> getPropertyRanking() {
         PropertyResponseDTO.PropertySearchResultList rankingList = propertyService.getTop5Properties();
 

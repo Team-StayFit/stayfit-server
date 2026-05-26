@@ -12,11 +12,12 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/v1/ai")
 @RequiredArgsConstructor
-public class AiQuotaController {
+public class AiQuotaController implements AiQuotaControllerDocs {
 
     private final RateLimiter rateLimiter;
 
     @GetMapping("/check")
+    @Override
     public ApiResponse<Boolean> checkQuota(
             @AuthenticationPrincipal PrincipalDetails principal
     ) {
