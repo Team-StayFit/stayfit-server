@@ -5,6 +5,7 @@ import com.stayfit.server.domain.property.dto.PropertyResponseDTO;
 import com.stayfit.server.domain.property.entity.Property;
 import com.stayfit.server.domain.property.repository.PropertyRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
@@ -43,6 +44,7 @@ public class PropertyService {
                 .build();
     }
 
+    @Cacheable(value = "top5Properties", key="'ranking'")
     @Transactional(readOnly = true)
     public PropertyResponseDTO.PropertySearchResultList getTop5Properties() {
         // 레디스 sorted set에서 점수가 가장 높은 상위 5개 매물 조회
