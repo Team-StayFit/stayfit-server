@@ -26,6 +26,11 @@ public interface PropertyControllerDocs {
             @RequestBody @Valid PropertyReqDTO.PropertySearchCondition condition
     );
 
+    // Top5 인기 아파트 추천
+    @Tag(name = "02. Redis-Service", description = "레디스 기반 AI 사용 할당량, 랭킹 API")
+    @GetMapping("/ranking")
+    ApiResponse<PropertyResponseDTO.PropertySearchResultList> getPropertyRanking();
+
 
     // --- [관리자용 데이터 동기화 API 섹션] ---
     @Tag(name = "03. Property-Data-Pipeline",

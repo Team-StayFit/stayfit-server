@@ -13,7 +13,7 @@ spring:
             scope:
               - profile
               - email
-#              - openid
+          #              - openid
 
           # 2. 카카오 설정 (현재 정보 수집용)
           kakao:
@@ -44,6 +44,11 @@ spring:
     url: ${DB_URL}
     username: ${DB_USER}
     password: ${DB_PW}
+
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
 
   jpa:
     hibernate:

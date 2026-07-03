@@ -7,4 +7,7 @@ import java.util.List;
 
 public interface PropertyRepositoryCustom {
     List<PropertyResponseDTO.PropertyInfo> searchProperties(PropertyReqDTO.PropertySearchCondition condition);
+
+    // 랭킹 조회용 메서드
+    List<PropertyResponseDTO.PropertyInfo> searchPropertiesByIds(List<Long> ids);
 }

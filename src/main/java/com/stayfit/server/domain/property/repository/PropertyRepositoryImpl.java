@@ -152,4 +152,39 @@ public class PropertyRepositoryImpl implements PropertyRepositoryCustom{
                         .where(propertyInfrastructure.category.in(categories))
         );
     }
+
+    // 랭킹 조회용 메서드
+    @Override
+    public List<PropertyResponseDTO.PropertyInfo> searchPropertiesByIds(List<Long> ids) {
+        return queryFactory
+                .from(property)
+                .join(property.addressCode, addressCode)
+                .leftJoin(property.propertyTransactions, propertyTransaction)
+                .leftJoin(property.propertyDetail, propertyDetail)
+                .leftJoin(property.propertyInfrastructures, propertyInfrastructure)
+                .where(
+                        property.id.in(ids)
+                )
+                .transform(
+                        groupBy(property.id).list(
+                                Projections.constructor(PropertyResponseDTO.PropertyInfo.class,
+                                        property.id,
+                                        property.name,
+                                        property.roadAddress,
+                                        propertyTransaction.type.stringValue(),
+                                        propertyTransaction.price,
+                                        propertyTransaction.monthlyRent,
+                                        propertyTransaction.exclusiveArea,
+                                        propertyDetail.constructor,
+                                        propertyDetail.parkingAbove.add(propertyDetail.parkingUnder)
+                                                .doubleValue().divide(propertyDetail.totalHouseHolds.nullif(0)),
+                                        list(Projections.constructor(PropertyResponseDTO.InfraDetail.class,
+                                                propertyInfrastructure.category,
+                                                propertyInfrastructure.placeName,
+                                                propertyInfrastructure.distance
+                                        ).skipNulls())
+                                )
+                        )
+                );
+    }
 }
